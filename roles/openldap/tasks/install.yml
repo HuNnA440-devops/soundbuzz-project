@@ -1,0 +1,67 @@
+- name: Preconfigure slapd with debconf
+  block:
+  - name: Preseed debconf answers
+    debconf:
+      name: slapd
+      question: "{{ item.question }}"
+      value: "{{ item.value }}"
+      vtype: "{{ item.vtype }}"
+    loop:
+    - question: "slapd/internal/generated_adminpw"
+      value: "{{ ldap_admin_password }}"
+      vtype: "password"
+    - question: "slapd/internal/adminpw"
+      value: "{{ ldap_admin_password }}"
+      vtype: "password"
+    - question: "slapd/password1"
+      value: "{{ ldap_admin_password }}"
+      vtype: "password"
+    - question: "slapd/password2"
+      value: "{{ ldap_admin_password }}"
+      vtype: "password"
+    - question: "slapd/domain"
+      value: "{{ ldap_domain }}"
+      vtype: "string"
+    - question: "slapd/allow_ldap_v2"
+      value: "false"
+      vtype: "boolean"
+    - question: "shared/organization"
+      value: "{{ ldap_organization }}"
+      vtype: "string"
+    - question: "slapd/no_configuration"
+      value: "false"
+      vtype: "boolean"
+    no_log: true
+
+  - name: Reconfigure slapd
+    command: dpkg-reconfigure slapd --frontend=noninteractive
+
+  - name: Copier les fichiers certificats sur le serveur LDAP
+    copy:
+      src: "files/{{ item }}"
+      dest: "/var/lib/ldap/{{ item }}"
+    with_items:
+      - "{{ ldap_tls_ca_cert }}"
+      - "{{ ldap_tls_cer }}"
+      - "{{ ldap_tls_key }}"
+
+  - name: Générer le fichier LDIF pour la configuration {{ item.name }}
+    template:
+      src: "base.ldif.j2"
+      dest: "/tmp/config.ldif"
+
+  - name: Appliquer la configuration
+    command: ldapmodify -Y EXTERNAL -H ldapi:/// -f "/tmp/config.ldif"
+
+  - name: Restart slapd service
+    service:
+      name: slapd
+      state: restarted
+
+  - name: Insérer un enregistrement dans la table servers
+    community.mysql.mysql_query:
+      login_host: "{{ mariadb_host }}"
+      login_user: "{{ mariadb_user }}"
+      login_password: "{{ mariadb_password }}"
+      database: "{{ mariadb_database }}"
+      query: "INSERT INTO servers (hostname) VALUES ('{{ inventory_hostname }}');"

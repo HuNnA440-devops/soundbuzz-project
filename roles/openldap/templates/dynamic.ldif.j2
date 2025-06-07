@@ -1,0 +1,11 @@
+{% if item.name.startswith('olcTLS') %}
+dn: {{ item.search_base }}
+changetype: modify
+add: {{ item.name }}
+{{ item.name }}: {{ item.value }}
+{% elif item.name | length <= 3 %}
+dn: {{ item.search_base }}
+changetype: modify
+add: olcDbIndex
+olcDbIndex: {{ item.name }} {{ item.value }}
+{% endif %}

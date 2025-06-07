@@ -1,0 +1,24 @@
+
+- name: Vérifier l'existence de la configuration {{ item.name }}
+  shell: ldapsearch -Y EXTERNAL -H ldapi:/// -b "{{ item.search_base }}" "{{ item.search_filter }}"
+  register: config_search_result
+  ignore_errors: yes
+
+- name: Debug output
+  debug:
+    msg: "{{ config_search_result.stdout }}"
+
+- name: Extraire la valeur actuelle de l'attribut
+  set_fact:
+    current_attribute_value: "{{ config_search_result.stdout | regex_search(item.search_filter | regex_replace('.*\\((.*)=.*\\)', '\\1') + ': .* (.*)', '\\1') }}"
+  
+- name: Add config
+  block:
+    - name: Générer le fichier LDIF pour la configuration {{ item.name }}
+      template:
+        src: "dynamic.ldif.j2"
+        dest: "/tmp/{{ item.name }}.ldif"
+
+    - name: Appliquer la configuration {{ item.name }}
+      command: ldapmodify -Y EXTERNAL -H ldapi:/// -f "/tmp/{{ item.name }}.ldif"
+  when: config_search_result.stdout == "" or current_attribute_value != item.value

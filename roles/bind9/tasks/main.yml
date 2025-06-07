@@ -1,0 +1,8 @@
+---
+- name: Install BIND9
+  import_tasks: install.yml
+  tags: [bind9_install]
+
+- name: Configure BIND9
+  import_tasks: config.yml
+  tags: [bind9_config]

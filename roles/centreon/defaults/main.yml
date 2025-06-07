@@ -1,0 +1,208 @@
+centreon_version: "24.10"
+centreon_command:
+  - name: "base_host_alive"
+    value: 'check_icmp -H $HOSTADDRESS$ -w 3000.0,80% -c 5000.0,100% -p 1'
+    path: "$USER1$"
+  - name: "OS-Linux-SNMP-Cpu"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=cpu --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning-average='$_SERVICEWARNING$'  --critical-average='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: "$CENTREONPLUGINS$"
+  - name: "base_centreon_ping"
+    value: "check_icmp -H $HOSTADDRESS$ -n $_SERVICEPACKETNUMBER$ -w $_SERVICEWARNING$ -c $_SERVICECRITICAL$ $_SERVICEEXTRAOPTIONS$"
+    path: "$USER1$"
+  - name: "OS-Linux-SNMP-Load"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=load --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning='$_SERVICEWARNING$' --critical='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: "$CENTREONPLUGINS$"
+  - name: "OS-Linux-SNMP-Memory"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=memory --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning-usage='$_SERVICEWARNING$' --critical-usage='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: "$CENTREONPLUGINS$"
+  - name: "OS-Linux-SNMP-Swap"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=swap --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning-usage-prct='$_SERVICEWARNING$' --critical-usage-prct='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: "$CENTREONPLUGINS$"
+  - name: "OS-Linux-SNMP-Process-Generic"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=processcount --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --process-name='$_SERVICEPROCESSNAME$' --process-path='$_SERVICEPROCESSPATH$' --process-args='$_SERVICEPROCESSARGS$' --regexp-name --regexp-path --regexp-args --warning='$_SERVICEWARNING$' --critical='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: "$CENTREONPLUGINS$"
+  - name: "OS-Linux-SNMP-Inodes-Global"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=inodes --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --diskpath='$_SERVICEFILTER$' --name --regexp --warning-usage='$_SERVICEWARNING$' --critical-usage='$_SERVICECRITICAL$' --filter-device='$_SERVICEFILTERDEVICE$' $_SERVICEEXTRAOPTIONS$"
+    path: "$CENTREONPLUGINS$"
+  - name: "OS-Linux-SNMP-Disk-Global"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=storage --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --storage='$_SERVICEFILTER$' --name --regexp --display-transform-src='$_SERVICETRANSFORMSRC$' --display-transform-dst='$_SERVICETRANSFORMDST$' --warning-usage='$_SERVICEWARNING$' --critical-usage='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: "$CENTREONPLUGINS$"
+  - name: "OS-Linux-SNMP-Disk-Io"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=diskio --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --device '$_SERVICEDISKNAME$' --name --warning-read='$_SERVICEWARNINGREAD$' --critical-read='$_SERVICECRITICALREAD$' --warning-write='$_SERVICEWARNINGWRITE$' --critical-write='$_SERVICECRITICALWRITE$' $_SERVICEEXTRAOPTIONS$"
+    path: "$CENTREONPLUGINS$"
+  - name: "OS-Linux-SNMP-Traffic-Global"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=interfaces --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --interface='$_SERVICEFILTER$' --name --add-status --add-traffic --critical-status='$_SERVICECRITICALSTATUS$' --warning-in-traffic='$_SERVICEWARNINGIN$' --critical-in-traffic='$_SERVICECRITICALIN$' --warning-out-traffic='$_SERVICEWARNINGOUT$' --critical-out-traffic='$_SERVICECRITICALOUT$' $_SERVICEEXTRAOPTIONS$"
+    path: "$CENTREONPLUGINS$"
+
+centreon_service:
+  - name: "service-generique-actif"
+    value: "service-generique-actif;service-generique-actif;"
+    type: "STPL"
+    parameters:
+      - name: "check_period"
+        value: "24x7"
+      - name: "max_check_attempts"
+        value: 3
+      - name: "normal_check_interval"
+        value: 5
+      - name: "retry_check_interval"
+        value: 2
+      - name: "active_checks_enabled"
+        value: 1
+      - name: "passive_checks_enabled"
+        value: 0
+      - name: "notifications_enabled"
+        value: 1
+      - name: "notification_interval"
+        value: 0
+      - name: "notification_period"
+        value: "24x7"
+      - name: "notification_options"
+        value: "w,c,r,f,s"
+      - name: "first_notification_delay"
+        value: 0
+      - name: "icon_image"
+        value: "Hardware/services.png"
+      - name: "Supervisors"
+        value: ""
+        type: "addcontactgroup"
+  - name: "Ping-Lan-service"
+    value: "Ping-Lan;service-generique-actif"
+    type: "STPL"
+    parameters:
+      - name: "check_period"
+        value: "24x7"
+      - name: "max_check_attempts"
+        value: 3
+      - name: "normal_check_interval"
+        value: 5
+      - name: "retry_check_interval"
+        value: 2
+      - name: "active_checks_enabled"
+        value: 1
+      - name: "passive_checks_enabled"
+        value: 0
+      - name: "notifications_enabled"
+        value: 1
+      - name: "notification_interval"
+        value: 0
+      - name: "notification_period"
+        value: "24x7"
+      - name: "notification_options"
+        value: "w,c,r,f,s"
+      - name: "first_notification_delay"
+        value: 0
+      - name: "icon_image"
+        value: "Hardware/services.png"
+      - name: "Supervisors"
+        cmds: "addcontactgroup"
+  - name: "generic-host;generic-host"
+    value: "generic-host;generic-host;;;;"
+    type: "HTPL"
+    parameters:
+      - name: "check_command"
+        value: "check_host_alive"
+      - name: "check_period"
+        value: "24x7"
+      - name: "notification_period"
+        value: "24x7"
+      - name: "host_max_check_attempts"
+        value: 5
+      - name: "host_active_checks_enabled"
+        value: 1
+      - name: "host_passive_checks_enabled"
+        value: 0
+      - name: "host_checks_enabled"
+        value: 2
+      - name: "host_obsess_over_host"
+        value: 2
+      - name: "host_check_freshness"
+        value: 2
+      - name: "host_event_handler_enabled"
+        value: 2
+      - name: "host_flap_detection_enabled"
+        value: 2
+      - name: "host_process_perf_data"
+        value: 2
+      - name: "host_retain_status_information"
+        value: 2
+      - name: "host_retain_nonstatus_information"
+        value: 2
+      - name: "host_notification_interval"
+        value: 0
+      - name: "host_notification_options"
+        value: "d,r"
+      - name: "host_notifications_enabled"
+        value: 0
+      - name: "contact_additive_inheritance"
+        value: 0
+      - name: "cg_additive_inheritance"
+        value: 0
+      - name: "host_snmp_community"
+        value: "public"
+      - name: "host_snmp_version"
+        value: "2c"
+      - name: "icon_image"
+        value: "Hardware/setting.png"
+  - name: "htpl_OS-Linux-SNMP"
+    value: "HTPL_OS-Linux-SNMP;;;;"
+    type: "HTPL"
+    parameters:
+      - name: "generic-host"
+        cmds: "addtemplate"
+      - name: "icon_image"
+        value: "OS/Linux.png"
+  - name: "stpl_os_linux_snmp_cpu"
+    value: "cpu;service-generique-actif"
+    type: "STPL"
+    parameters:
+      - name: "check_command"
+        value: "OS-Linux-SNMP-Cpu"
+      - name: "WARNING"
+        value: 70
+        cmds: "setmacro"
+      - name: "CRITICAL"
+        value: 90
+        cmds: "setmacro"
+      - name: "graphtemplate"
+        value: "CPU"
+      - name: "icon_image"
+        value: "Hardware/cpu2.png"
+      - name: "htpl_OS-Linux-SNMP"
+        cmds: "addhost"
+  - name: "stpl_os_linux_snmp_load"
+    value: "Load;service-generique-actif"
+    type: "STPL"
+    parameters:
+      - name: "check_command"
+        value: "OS-Linux-SNMP-Load"
+      - name: "WARNING"
+        value: "4,3,2"
+        cmds: "setmacro"
+      - name: "CRITICAL"
+        value: "6,5,4"
+        cmds: "setmacro"
+      - name: "graphtemplate"
+        value: "LOAD_Average"
+      - name: "icon_image"
+        value: "Hardware/load2.png"
+      - name: "htpl_OS-Linux-SNMP"
+        cmds: "addhost"
+  - name: "stpl_os_linux_snmp_memory"
+    value: "Memory;service-generique-actif"
+    type: "STPL"
+    parameters:
+      - name: "check_command"
+        value: "OS-Linux-SNMP-Memory"
+      - name: "WARNING"
+        value: 70
+        cmds: "setmacro"
+      - name: "CRITICAL"
+        value: 90
+        cmds: "setmacro"
+      - name: "graphtemplate"
+        value: "Memory"
+      - name: "icon_image"
+        value: "Hardware/Memory2.png"
+      - name: "htpl_OS-Linux-SNMP"
+        cmds: "addhost"

@@ -1,0 +1,23 @@
+---
+# Create a group for every user and make that their primary group
+user_create_per_user_group: true
+# If we're not creating a per-user group, then this is the group all users
+# belong to
+user_default_group: users
+# The default shell for a user if none is specified
+user_default_shell: /bin/bash
+# Create home dirs for new users? Set this to false if you manage home
+# directories in some other way.
+user_create_homedirs: true
+
+# Lists of users to create and delete
+user_create: []
+user_delete: []
+
+# List of groups to create
+# Example:
+#   group_[all/group/host]:
+#     - name: developers
+#       gid: 10000
+group_create: []
+group_delete: []

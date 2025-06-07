@@ -1,0 +1,66 @@
+- name: Create keyrings directory (if not exists)
+  ansible.builtin.file:
+    path: /etc/apt/keyrings
+    state: directory
+    mode: '0755'
+
+- name: Install prerequisites
+  ansible.builtin.apt:
+    name:
+      - lsb-release
+      - ca-certificates
+      - apt-transport-https
+      - software-properties-common
+      - wget
+      - gnupg2
+      - curl
+    state: present
+    update_cache: yes
+
+- name: Set hostname to central
+  ansible.builtin.hostname:
+    name: central
+
+- name: Download and dearmor Centreon GPG key
+  ansible.builtin.shell: |
+    curl -fsSL https://apt-key.centreon.com | gpg --dearmor -o /etc/apt/keyrings/centreon.gpg
+  args:
+    creates: /etc/apt/keyrings/centreon.gpg
+
+- name: Add Centreon standard repo
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/etc/apt/keyrings/centreon.gpg] https://packages.centreon.com/apt-standard-{{ centreon_version }}-stable/ {{ ansible_distribution_release }} main"
+    filename: centreon
+    state: present
+
+- name: Add Centreon plugins repo
+  ansible.builtin.apt_repository:
+    repo: "deb [signed-by=/etc/apt/keyrings/centreon.gpg] https://packages.centreon.com/apt-plugins-stable/ {{ ansible_distribution_release }} main"
+    filename: centreon-plugins
+    state: present
+
+- name: Install Centreon central
+  ansible.builtin.apt:
+    name: centreon-central
+    state: present
+    update_cache: yes
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+
+- name: Enable required services
+  ansible.builtin.systemd:
+    name: "{{ item }}"
+    enabled: true
+  loop:
+    - php8.2-fpm
+    - apache2
+    - centreon
+    - cbd
+    - centengine
+    - gorgoned
+    - snmptrapd
+    - centreontrapd
+    - snmpd
+    - cron
+  notify: start services
+

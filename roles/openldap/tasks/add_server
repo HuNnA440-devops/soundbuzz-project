@@ -1,0 +1,28 @@
+- name: Préparer les attributs LDAP pour chaque machine
+  set_fact:
+    ldap_attributes: >
+      {{
+        {
+          "objectClass": ["top", "hardwareDetails"],
+          "cn": item.cn,
+          "description": item.description,
+          "l": item.l,
+          "cpu": item.cpu,
+          "ram": item.ram,
+          "disk": item.disk,
+          "applicationVersion": item.applicationVersion,
+          "os": item.os,
+          "installationDate": item.installationDate,
+          "installedBy": item.installedBy
+        }
+        | combine({"decommissionDate": item.decommissionDate} if item.decommissionDate is defined else {})
+        | combine({"upgradeDates": item.upgradeDates} if item.upgradeDates is defined else {})
+      }}
+  with_items: "{{ machines }}"
+  register: machine_attributes
+
+- name: Ajouter ou modifier une machine dans LDAP
+  ldap_entry:
+    dn: "cn={{ item.item.cn }},ou={{ item.item.ou }},ou={{ item.item.category }},ou=machines,{{ ldap_base_dn }}"
+    attributes: "{{ item.ansible_facts.ldap_attributes }}"
+  with_items: "{{ machine_attributes.results }}"

@@ -1,0 +1,26 @@
+---
+dns_soa_primary: "routeur.lizy.home"
+dns_soa_contact: "root.lizy.home"
+
+bind_listen_ipv4: ["127.0.0.1", "172.16.0.254"]
+bind_forwarders: ["8.8.8.8", "8.8.4.4"]
+
+zone_name: "lizy.home"
+reverse_zone: "0.16.172.in-addr.arpa"
+
+primary_mx: "mx1"
+
+zone_records:
+  - { name: "routeur", ip: "172.16.0.254" }
+  - { name: "mx1", ip: "172.16.0.241" }
+  - { name: "mx2", ip: "172.16.0.231" }
+  - { name: "mx3", ip: "172.16.0.232" }
+  - { name: "mx4", ip: "172.16.0.233" }
+  - { name: "mx5", ip: "172.16.0.234" }
+  - { name: "node01", ip: "172.16.0.115" }
+  - { name: "database01", ip: "172.16.0.117" }
+  - { name: "database02", ip: "172.16.0.118" }
+  - { name: "database03", ip: "172.16.0.119" }
+  - { name: "master", ip: "172.16.0.98" }
+  - { name: "node-1", ip: "172.16.0.100" }
+  - { name: "node-2", ip: "172.16.0.99" }

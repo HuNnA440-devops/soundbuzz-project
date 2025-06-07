@@ -1,0 +1,42 @@
+---
+- name: Construire les attributs LDAP dynamiques
+  set_fact:
+    ldap_attributes:
+      objectClass:
+        - top
+        - hardwareDetails
+      cn: "{{ item.cn }}"
+      description: "{{ item.description }}"
+      l: "{{ item.location }}"
+      cpu: "{{ item.cpu }}"
+      ram: "{{ item.ram }}"
+      disk: "{{ item.disks }}"
+      applicationVersion: "{{ item.application_version }}"
+      os: "{{ item.os }}"
+      installationDate: "{{ item.installation_date }}"
+      installedBy: "{{ item.installed_by }}"
+  with_items: "{{ ldap_machines }}"
+  when: ldap_machines is defined
+  register: machine_attributes
+
+- name: Ajouter des attributs conditionnels à la machine
+  set_fact:
+    ldap_attributes: "{{ ldap_attributes | combine({'decommissionDate': item.decommission_date}) }}"
+  with_items: "{{ ldap_machines }}"
+  when:
+    - item.decommission_date is defined
+    - item.decommission_date != ""
+
+- name: Ajouter les dates de mise à jour conditionnelles à la machine
+  set_fact:
+    ldap_attributes: "{{ ldap_attributes | combine({'upgradeDates': item.upgrade_dates}) }}"
+  with_items: "{{ ldap_machines }}"
+  when:
+    - item.upgrade_dates is defined
+    - item.upgrade_dates | length > 0
+
+- name: Ajouter une machine dans LDAP
+  ldap_entry:
+    dn: "cn={{ item.cn }},ou={{ item.ou }},ou={{ item.category }},ou=machines,{{ ldap_base_dn }}"
+    attributes: "{{ ldap_attributes }}"
+  with_items: "{{ machine_attributes.results | map(attribute='item') }}"

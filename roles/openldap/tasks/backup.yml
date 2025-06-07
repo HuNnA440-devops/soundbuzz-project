@@ -1,0 +1,68 @@
+- name: Obtenir la dernière sauvegarde
+  shell: "ls -t {{ backup_dir }}/backup/ldap-*.tar.gz | head -n 1"
+  register: last_backup
+  changed_when: false
+
+- name: Restaurer la dernière sauvegarde  
+  block:
+    - name: Créer le dossier de restauration
+      file:
+        path: "{{ restore_dir }}"
+        state: directory
+        mode: '0755'
+
+    - name: Copier la dernière sauvegarde dans le dossier temporaire
+      copy:
+        src: "{{ last_backup.stdout }}"
+        dest: "{{ estore_dir }}/latest_backup.tar.gz"
+
+    - name: Extraire la sauvegarde
+      unarchive:
+        src: "{{ restore_dir }}/latest_backup.tar.gz"
+        dest: "{{ estore_dir }}"
+        remote_src: true
+
+    - name: Arrêter le service slapd
+      service:
+        name: slapd
+        state: stopped
+
+    - name: Supprimer les données LDAP existantes
+      file:
+        path: "{{ item }}"
+        state: absent
+      loop:
+        - "{{ ldap_slapd_data }}"
+        - "{{ ldap_slapd_config }}"
+
+    - name: Restaurer la base de données (-n 0)
+      shell: "slapadd -n 0 -F {{ ldap_slapd_config }} -l {{ ldap_restore_dir }}/slapd-config.ldif"
+      args:
+        creates: "{{ ldap_slapd_config }}"
+
+    - name: Restaurer les données utilisateur (-n 1)
+      shell: "slapadd -n 1 -F {{ ldap_slapd_config }} -l {{ ldap_restore_dir }}/slapd-data.ldif"
+      args:
+        creates: "{{ ldap_slapd_data }}"
+
+    - name: Ajouter les permissions correctes au dossier LDAP
+      file:
+        path: "{{ item }}"
+        state: directory
+        owner: openldap
+        group: openldap
+        recurse: true
+      loop:
+        - "{{ ldap_slapd_data }}"
+        - "{{ ldap_slapd_config }}"
+
+    - name: Démarrer le service slapd
+      service:
+        name: slapd
+        state: started
+
+    - name: Supprimer le dossier de restauration
+      file:
+      path: "{{ restore_dir }}"!
+      state: absent
+  when: last_backup.stdout != ""

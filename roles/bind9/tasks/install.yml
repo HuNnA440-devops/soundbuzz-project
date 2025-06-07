@@ -1,0 +1,9 @@
+---
+- name: Install bind9 and dependencies
+  apt:
+    name:
+      - bind9
+      - bind9utils
+      - bind9-doc
+    state: present
+    update_cache: yes

@@ -1,0 +1,9 @@
+options {
+    listen-on port 53 { {% for ip in bind_listen_ipv4 %}{{ ip }}; {% endfor %} };
+    directory "/var/cache/bind";
+    allow-query { any; };
+    forwarders { {% for fw in bind_forwarders %}{{ fw }}; {% endfor %} };
+    forward only;
+    dnssec-validation auto;
+    auth-nxdomain no;
+};

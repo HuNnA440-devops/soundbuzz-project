@@ -1,0 +1,25 @@
+#!/bin/bash
+
+USERNAME="$1"
+HOSTNAME=$(hostname)
+
+# LDAP Configuration
+LDAP_SERVER="ldap://ldap.kiabakala.org"
+BASE_DN="dc=kiabakala,dc=org"
+
+# Retrieve authorized hosts and SSH public key
+AUTHORIZED_HOSTS=$(ldapsearch -x -LLL -H "$LDAP_SERVER" -b "$BASE_DN" "(uid=$USERNAME)" authorizedHosts | grep "^authorizedHosts:" | awk '{print $2}')
+SSH_PUBLIC_KEY=$(ldapsearch -x -LLL -H "$LDAP_SERVER" -b "$BASE_DN" "(uid=$USERNAME)" sshPublicKey | grep "^sshPublicKey:" | awk '{print $2}')
+
+# Check if the current host is authorized
+if echo "$AUTHORIZED_HOSTS" | grep -qw "$HOSTNAME"; then
+    # Output the SSH public key
+    echo "$SSH_PUBLIC_KEY"
+else
+    # Deny access
+    exit 1
+fi
+
+
+chmod +x /usr/local/bin/ldap-authorized-keys
+chown root:root /usr/local/bin/ldap-authorized-keys

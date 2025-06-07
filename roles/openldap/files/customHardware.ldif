@@ -1,0 +1,13 @@
+dn: cn=customHardware,cn=schema,cn=config
+objectClass: olcSchemaConfig
+cn: customHardware
+olcAttributeTypes: ( 1.3.6.1.4.1.4203.666.1.101 NAME 'cpu' DESC 'CPU information' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 )
+olcAttributeTypes: ( 1.3.6.1.4.1.4203.666.1.102 NAME 'ram' DESC 'RAM capacity' EQUALITY integerMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.27 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.4203.666.1.103 NAME 'disk' DESC 'Disk information' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 )
+olcAttributeTypes: ( 1.3.6.1.4.1.4203.666.1.104 NAME 'applicationVersion' DESC 'Version of the installed application' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.4203.666.1.105 NAME 'os' DESC 'Operating System' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.4203.666.1.106 NAME 'installationDate' DESC 'Date of installation' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.4203.666.1.107 NAME 'installedBy' DESC 'Person who installed the machine' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.4203.666.1.108 NAME 'decommissionDate' DESC 'Date of decommission' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 SINGLE-VALUE )
+olcAttributeTypes: ( 1.3.6.1.4.1.4203.666.1.109 NAME 'upgradeDates' DESC 'Dates of upgrades and their descriptions' EQUALITY caseIgnoreMatch SYNTAX 1.3.6.1.4.1.1466.115.121.1.15 )
+olcObjectClasses: ( 1.3.6.1.4.1.4203.666.1.200 NAME 'hardwareDetails' DESC 'Custom hardware details' SUP top STRUCTURAL MUST ( cn ) MAY ( cpu $ ram $ disk $ applicationVersion $ os $ installationDate $ installedBy $ decommissionDate $ upgradeDates ) )

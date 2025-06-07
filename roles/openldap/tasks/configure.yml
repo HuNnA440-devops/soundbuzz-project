@@ -1,0 +1,40 @@
+---
+- name: Copier les fichiers LDIF personnalisés
+  copy:
+    src: "files/{{ item }}.ldif"
+    dest: "/etc/ldap/schema/{{ item }}.ldif"
+  with_items: 
+    - "{{ ldap_schemas }}"
+
+- include_tasks: schema.yml      
+  loop: "{{ ldap_schemas }}"
+  loop_control:
+    loop_var: item
+
+- include_tasks: add_ous.yml
+  with_items: "{{ ldap_organizational_units }}"
+
+- name: Créer le répertoire de backup
+  ansible.builtin.file:
+    path: "{{ backup_dir }}/backup"
+    state: directory
+    owner: root
+    group: root
+    mode: '0700'
+
+- name: Copier le script de backup
+  ansible.builtin.template:
+    src: backup.sh.j2
+    dest: "{{ backup_dir }}/backup.sh"
+    owner: root
+    group: root
+    mode: '0700'
+
+- name: Configurer la tâche cron pour le backup
+  ansible.builtin.cron:
+    name: "Backup script"
+    minute: "0"
+    hour: "*/2"
+    user: root
+    job: "/opt/ldap/backup.sh > /var/log/backup.log 2>&1"
+ 

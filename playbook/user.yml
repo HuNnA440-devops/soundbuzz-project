@@ -1,0 +1,40 @@
+- hosts: all
+  become: true
+  vars:
+    group_create:
+      - name: sudo
+        gid: 27
+      - name: users
+        gid: 100
+      - name: trusted
+        gid: 1001  
+      - name: admin
+        gid: 9999
+      - name: docker
+        gid: 9990
+      - name: data
+        gid: 9003
+
+    user_create:
+      - name: Default admin user
+        username: admin
+        uid: 9999
+        group: admin
+        ssh_key:
+          - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC2NFJva5odTJZgJJP1O0P7H7qUw+yniHeJCgQ8TCKV8bIuM8s+0h3ipJzmsfGNPNKi8fqXM0DNESj7C1jmcvMggclo7g01R4TfmO96GZD6kKRYZLzLsLlzfsNmJ8yCB1j8McWTiXFCTn1aNGBWc50J+YwXMnN/sUVGTWHeupnHHuQ7fp0VkVNcyQPEZB8bsv4Mf1KeDnq1107/t71MtnDOK1ZySeC5H6Uha+2pZw4+5FcXvvHdwy1PubaakmVvbPK99pp9/txRT6Vs4Y2RsWleoQ6gkY9NxZxeFLEiDc7LJ9e1UwOAoSP1fImn383KhKqw7gjiO0178LHeyL29sg59 ansible@autobiz.com
+      - name: Precieux Bitemo
+        username: p.bitemo
+        uid: 1234
+        group: users
+        groups: [sudo, trusted, docker]
+        ssh_key:
+          - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC2NFJva5odTJZgJJP1O0P7H7qUw+yniHeJCgQ8TCKV8bIuM8s+0h3ipJzmsfGNPNKi8fqXM0DNESj7C1jmcvMggclo7g01R4TfmO96GZD6kKRYZLzLsLlzfsNmJ8yCB1j8McWTiXFCTn1aNGBWc50J+YwXMnN/sUVGTWHeupnHHuQ7fp0VkVNcyQPEZB8bsv4Mf1KeDnq1107/t71MtnDOK1ZySeC5H6Uha+2pZw4+5FcXvvHdwy1PubaakmVvbPK99pp9/txRT6Vs4Y2RsWleoQ6gkY9NxZxeFLEiDc7LJ9e1UwOAoSP1fImn383KhKqw7gjiO0178LHeyL29sg59 ansible@autobiz.com
+      - name: Daniel Bitemo
+        username: d.bitemo
+        uid: 1235
+        group: users
+        groups: [sudo, trusted, data]
+        ssh_key:
+          - ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQC2NFJva5odTJZgJJP1O0P7H7qUw+yniHeJCgQ8TCKV8bIuM8s+0h3ipJzmsfGNPNKi8fqXM0DNESj7C1jmcvMggclo7g01R4TfmO96GZD6kKRYZLzLsLlzfsNmJ8yCB1j8McWTiXFCTn1aNGBWc50J+YwXMnN/sUVGTWHeupnHHuQ7fp0VkVNcyQPEZB8bsv4Mf1KeDnq1107/t71MtnDOK1ZySeC5H6Uha+2pZw4+5FcXvvHdwy1PubaakmVvbPK99pp9/txRT6Vs4Y2RsWleoQ6gkY9NxZxeFLEiDc7LJ9e1UwOAoSP1fImn383KhKqw7gjiO0178LHeyL29sg59 ansible@autobiz.com
+  roles:
+    - role: _user

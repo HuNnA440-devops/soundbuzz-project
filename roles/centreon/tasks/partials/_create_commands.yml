@@ -1,0 +1,11 @@
+- name: "create {{item.name}}"
+  ansible.builtin.command:
+    cmd: centreon -u admin -p '79Toto77440*' -o CMD -a ADD -v '{{item.name}};check;{{item.path }}/{{ item.value }}'
+  register: alive_result
+  ignore_errors: yes
+  #no_log: yes
+
+- name: "update {{item.name}}"
+  ansible.builtin.command:
+    cmd: centreon -u admin -p '79Toto77440*' -o CMD -a SETPARAM -v '{{item.name}};type;check;line;{{item.path }}/{{ item.value }}'
+  when: "'already' in alive_result.stdout"

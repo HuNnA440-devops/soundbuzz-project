@@ -1,0 +1,9 @@
+- name: Vérifier l'existence du schéma LDAP
+  shell: ldapsearch -Y EXTERNAL -H ldapi:/// -b "cn=schema,cn=config" "(cn=*{{ item }})"
+  register: schema_search_result
+  ignore_errors: yes
+  changed_when: false
+
+- name: Ajouter le schéma LDAP si nécessaire
+  command: ldapadd -Y EXTERNAL -H ldapi:/// -f /etc/ldap/schema/{{ item }}.ldif
+  when: "'olcSchemaConfig' not in schema_search_result.stdout"

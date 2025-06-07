@@ -1,0 +1,80 @@
+mariadb_user: "ansible_user"
+mariadb_password: "77Toto_SM*"
+mariadb_host: "172.16.0.97"
+mariadb_database: "equipement"
+ldap_domain: "ldap.kiabakala.org"
+ldap_organization: kiabakala
+ldap_base_dn: "dc=ldap,dc=kiabakala,dc=org"
+ldap_admin_password: "toto" # Changez ceci !
+ldap_tls_ca_cert: "ldap.kiabakala.org.ca.crt"
+ldap_tls_cert: "ldap.kiabakala.org.crt"
+ldap_tls_key: "ldap.kiakala.org.key"
+ldap_log_level: "stats"
+backup_dir: "/opt/ldap"
+restore_dir: "/tmp/ldap_restore"
+ldap_slapd_data: "/var/lib/ldap"
+ldap_slapd_config: "/etc/ldap/slapd.d"
+ldap_organizational_units:
+  - "people"
+  - "groups"
+ldap_schemas:
+  - customHardware
+  - authorizedHosts
+ldap_machines:
+  - cn: "PW-DB-OP-79"
+    description: "Production database server"
+    category: "production" # production, staging, or preproduction
+    ou: "web"
+    location: "ns31453632.ip-141-94-111.eu"
+    cpu: "8-core Intel Xeon"
+    ram: "32"
+    disks:
+      - "SSD 1TB"
+      - "HDD 2TB"
+    application_version: "10.4"
+    os: "Debian 12"
+    installation_date: "2022-10-10"
+    installed_by: "John Doe"
+    decommission_date: ""
+    upgrade_dates:
+      - "2022-12-10 - Upgraded Debian 10 to Debian 11"
+      - "2023-01-14 - Upgraded MariaDB 10.4 to 11.4"
+
+  - cn: "PW-LB-OP-33"
+    description: "Production load balancer"
+    category: "production"
+    ou: "proxy"
+    location: "ns3130312.ip-46-105-118.eu"
+    cpu: "4-core Intel Xeon"
+    ram: "16"
+    disks:
+      - "SSD 256GB"
+    application_version: "2.0"
+    os: "Debian 12"
+    installation_date: "2022-08-01"
+    installed_by: "Jane Smith"
+    decommission_date: ""
+    upgrade_dates:
+      - "2023-05-01 - Upgraded HAProxy 1.9 to 2.2"
+users:
+  - name: Lionel BAKALA
+    username: l.bakala
+    uid: 10084
+    primary_group: l.bakala
+    groups:
+      - Admin
+      - Trusted
+      - root
+    authorized_hosts:
+      - web1.example.com
+      - db1.example.com
+    ssh_key: ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILKMDLoMlPg53uOrqogl3f77Wp6SMMHRDpTzWyU0awLh !!l.bakala@SI-3J83GT2
+
+  - name: John DOE
+    username: j.doe
+    uid: 10085
+    primary_group: j.doe
+    groups:
+      - IT
+      - HR
+    ssh_key: ssh-rsa AAAAB3Nza... !!j.doe@organization

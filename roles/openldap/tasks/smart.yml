@@ -1,0 +1,34 @@
+- name: Install slapd and debconf-utils
+  apt:
+    name:
+    - mariadb-client
+    - python3-pymysql
+    - slapd
+    - debconf-utils
+    state: present
+    update_cache: yes
+
+- name: Get list of all DNs in LDAP
+  shell: slapcat | grep "{{ ldap_base_dn }}"
+  register: dn_register
+  ignore_errors: yes
+  changed_when: false
+
+- name: Recherche du serveur dans la base de reference
+  community.mysql.mysql_query:
+    login_user: "{{ mariadb_user }}"
+    login_password: "{{ mariadb_password }}"
+    login_host: "{{ mariadb_host }}"
+    login_db: "{{ mariadb_database }}"
+    query: "SELECT * FROM servers WHERE hostname='{{ inventory_hostname }}';"
+  register: check_server
+  changed_when: false
+  when: ldap_base_dn not in dn_register.stdout
+
+- name: Restaurer la sauvegarde si le serveur existe
+  ansible.builtin.include_tasks: backup.yml
+  when: ldap_base_dn not in dn_register.stdout and check_server.rowcount[0] > 0
+
+- name: Effectuer une nouvelle installation si le serveur n'existe pas
+  ansible.builtin.include_tasks: install.yml
+  when: ldap_base_dn not in dn_register.stdout and check_server.rowcount[0] == 0

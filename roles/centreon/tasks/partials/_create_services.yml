@@ -1,0 +1,17 @@
+- name: "{{item.name}}"
+  ansible.builtin.command:
+      cmd: "centreon -u admin -p 'centreon' -o {{ item.type }} -a ADD -v {{item.name}};{{item.value | default(omit) }};"
+  register: service_result
+  ignore_errors: yes
+
+    #- name: "update {{item.name}}"
+    #ansible.builtin.command:
+    #  cmd: "centreon -u admin -p 'centreon' -o {{ item.type }} -a SETPARAM -v {{item.centreon_service.name}};{{item.centreon_service.value | default(omit) }};"
+    #when: "'exist' in service_result.stdout"
+
+- name: "set {{ item.0.name }}"
+  ansible.builtin.command:
+      cmd: "centreon -u admin -p 'centreon' -o {{ item.1.type | default(item.0.type) }} -a {{ item.1.cmds | default('SETPARAM') }} -v {{ item.0.name }};{{ item.1.name }};{{ item.1.value }}"
+  with_subelements:
+    - "{{ item }}"
+    - parameters

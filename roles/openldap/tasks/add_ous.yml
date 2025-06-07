@@ -1,0 +1,19 @@
+- name: Définir le DN complet pour l'OU
+  set_fact:
+    group_dn: "dn: ou={{ item }},{{ ldap_base_dn }}"
+
+- name: Vérifier l'existence des OUs LDAP
+  shell: ldapsearch -x -LLL -H ldap:// -b "ou={{ item }},{{ ldap_base_dn }}"
+  register: ldap_search_result
+  ignore_errors: yes
+  changed_when: false
+
+- name: Créer un fichier LDIF à partir d'un template
+  template:
+    src: groups.ldif.j2
+    dest: "/tmp/add_ou_{{ item }}.ldif"
+  when: group_dn not in ldap_search_result.stdout
+
+- name: Ajouter les OUs LDAP si elles n'existent pas
+  command: ldapadd -Y EXTERNAL -H ldapi:/// -f "/tmp/add_ou_{{ item }}.ldif"
+  when: group_dn not in ldap_search_result.stdout

@@ -1,0 +1,10 @@
+---
+- import_tasks: _install.yml
+  tags:
+    - centreon
+    - install
+
+- import_tasks: _configure.yml
+  tags:
+    - centreon
+    - configure

@@ -1,0 +1,32 @@
+- name: Configurer SSHD pour LDAP + SSH Keys
+  hosts: all
+  become: yes
+  tasks:
+    - name: Modifier sshd_config pour AuthorizedKeysCommand
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^AuthorizedKeysCommand'
+        line: 'AuthorizedKeysCommand /usr/local/bin/ldap-authorized-keys'
+      notify: Restart SSHD
+
+    - name: Modifier sshd_config pour AuthorizedKeysCommandUser
+      lineinfile:
+        path: /etc/ssh/sshd_config
+        regexp: '^AuthorizedKeysCommandUser'
+        line: 'AuthorizedKeysCommandUser nobody'
+      notify: Restart SSHD
+
+    - name: Déployer le script ldap-authorized-keys
+      copy:
+        src: files/ldap-authorized-keys
+        dest: /usr/local/bin/ldap-authorized-keys
+        mode: '0755'
+        owner: root
+        group: root
+      notify: Restart SSHD
+
+  handlers:
+    - name: Restart SSHD
+      service:
+        name: sshd
+        state: restarted

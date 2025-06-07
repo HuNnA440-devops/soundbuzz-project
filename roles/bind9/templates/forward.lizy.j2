@@ -1,0 +1,15 @@
+$TTL 86400
+@ IN SOA {{ dns_soa_primary }}. {{ dns_soa_contact }}. (
+    2011071001 ; Serial
+    3600 ; Refresh
+    1800 ; Retry
+    604800 ; Expire
+    86400 ; Minimum TTL
+)
+
+@       IN NS {{ dns_soa_primary }}.
+@       IN MX 10 {{ primary_mx }}.lizy.home.
+
+{% for record in zone_records %}
+{{ record.name }} IN A {{ record.ip }}
+{% endfor %}

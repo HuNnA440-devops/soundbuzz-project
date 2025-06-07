@@ -1,0 +1,12 @@
+---
+- import_tasks: smart.yml
+  tags:
+    - openldap
+    - install
+    - openldap-install
+
+- import_tasks: configure.yml
+  tags:
+    - openldap
+    - config
+

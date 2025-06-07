@@ -1,0 +1,139 @@
+---
+- name: Delete user's running processes
+  become: true
+  become_user: root
+  ansible.builtin.command: pkill -u "{{item.username}}"
+  with_items: "{{user_delete}}"
+  register: myps
+  ignore_errors: yes
+  changed_when: "myps.rc == 0"
+  failed_when: False
+  tags: ['user-delete']
+
+#- name: Results of pkill command
+#  debug:
+#    var: ps
+#  ignore_errors: yes
+#  tags: ['user-delete']
+
+- name: delete user
+  become: true
+  become_user: root
+  user:
+    name: "{{item.username}}"
+    state: absent
+    remove: "{{item.remove | default(omit)}}"
+    force: "{{item.force | default(omit)}}"
+  with_items: "{{user_delete}}"
+  tags: ['user','user-delete']
+
+- name: delete per-user group
+  become: true
+  become_user: root
+  group:
+    name: "{{item.username}}"
+    state: absent
+  with_items: "{{user_delete}}"
+  when: user_create_per_user_group
+  tags: ['user','user-delete']
+
+- name: delete group
+  become: true
+  become_user: root
+  group:
+    name: "{{item.name}}"
+    state: absent
+  with_items: "{{group_delete}}"
+  tags: ['group','group-delete']
+
+
+- name: create group
+  become: true
+  become_user: root
+  group:
+    name: "{{item.name}}"
+    gid: "{{item.gid | default(omit)}}"
+    system: "{{item.system | default(omit)}}"
+  with_items: "{{group_create}}"
+  tags: ['group','group-create']
+  ignore_errors: yes
+
+- name: create per-user group
+  become: true
+  become_user: root
+  group:
+    name: "{{item.username}}"
+    gid: "{{item.gid | default(item.uid) | default(omit)}}"
+  with_items: "{{user_create}}"
+  when: "'group' not in item and user_create_per_user_group"
+  tags: ['user','user-create']
+
+- name: create user
+  become: true
+  become_user: root
+  user:
+    name: "{{item.username}}"
+    group: "{{item.group | default(item.username if user_create_per_user_group else user_defaultgroup)}}"
+    # empty string removes user from all secondary group
+    groups: "{{item.groups | join(',') if 'groups' in item else ''}}"
+    append: "{{item.append | default(omit)}}"
+    shell: "{{item.shell if item.shell is defined else user_default_shell}}"
+    password: "{{item.password if item.password is defined else '!'}}"
+    comment: "{{item.name if item.name is defined else ''}}"
+    uid: "{{item.uid | default(omit)}}"
+    home: "{{item.home | default('/home/' + item.username)}}"
+    createhome: "{{'yes' if user_create_homedirs else 'no'}}"
+    generate_ssh_key: "{{item.generate_ssh_key | default(omit)}}"
+    update_password: "{{item.update_password | default(omit)}}"
+    system: "{{item.system | default(omit)}}"
+  with_items: "{{user_create}}"
+  tags: ['user','user-create']
+  ignore_errors: yes
+
+- name: install ssh keys
+  become: true
+  become_user: root
+  authorized_key:
+    user: "{{item.0.username}}"
+    key: "{{item.1}}"
+    path: "{{item.0.home | default('/home/' + item.0.username)}}/.ssh/authorized_keys"
+  with_subelements:
+    - "{{user_create}}"
+    - ssh_key
+    - skip_missing: yes
+  tags: ['user','user-sshkey']
+
+#- name: private ssh key
+#  copy:
+#    content: "{{item.private_key.content}}"
+#    dest: "{{item.home | default('/home/' + item.username)}}/.ssh/{{item.private_key.type}}"
+#    owner: "{{item.private_key.content}}"
+#    group: "{{item.private_key.content}}"
+#    mode: '0600'
+#  when: "{{item.private_key.content}}" is defined
+#  with_items: "{{user_create}}"
+- name: private ssh key
+  copy:
+    content: "{{item.private_ssh_key.content}}"
+    dest: "{{item.home | default('/home/' + item.username)}}/.ssh/{{item.private_ssh_key.type}}"
+    owner: "{{item.username}}"
+    mode: '0600'
+  when:
+    - item.private_ssh_key is defined
+    - item.private_ssh_key.content is defined
+    - item.private_ssh_key.type is defined
+  with_items: "{{user_create}}"
+
+- name: setup user profiles
+  become: true
+  become_user: root
+  blockinfile:
+    block: "{{item.profile}}"
+    dest: "{{item.home | default('/home/' + item.username)}}/.profile"
+    owner: "{{item.username}}"
+    group: "{{item.group | default(item.username if user_create_per_user_group else user_defaultgroup)}}"
+    mode: 0644
+    create: true
+  when: user_create_homedirs and item.profile is defined
+  with_items: "{{user_create}}"
+  tags: ['user','user-setup']

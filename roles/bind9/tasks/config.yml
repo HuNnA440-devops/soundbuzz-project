@@ -1,0 +1,27 @@
+---
+- name: Copy named.conf.options
+  template:
+    src: named.conf.options.j2
+    dest: /etc/bind/named.conf.options
+    owner: root
+    group: bind
+    mode: '0644'
+  notify: Restart BIND9
+
+- name: Copy forward zone
+  template:
+    src: forward.lizy.j2
+    dest: /etc/bind/forward.lizy
+    owner: root
+    group: bind
+    mode: '0644'
+  notify: Restart BIND9
+
+- name: Copy reverse zone
+  template:
+    src: reverse.lizy.j2
+    dest: /etc/bind/reverse.lizy
+    owner: root
+    group: bind
+    mode: '0644'
+  notify: Restart BIND9

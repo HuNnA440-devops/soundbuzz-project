@@ -1,0 +1,52 @@
+- name: Ajouter les utilisateurs dans LDAP
+  ldap_entry:
+    dn: "uid={{ user.username }},ou=people,{{ ldap_base_dn }}"
+    attributes:
+      objectClass:
+        - inetOrgPerson
+        - posixAccount
+        - top
+        {% if user.authorized_hosts %}
+        - authorizedHostsObject
+        {% endif %}
+      cn: "{{ user.name }}"
+      sn: "{{ user.username }}"
+      uid: "{{ user.username }}"
+      uidNumber: "{{ user.uid }}"
+      gidNumber: "{{ user.uid }}"
+      homeDirectory: "/home/{{ user.username }}"
+      loginShell: "/bin/bash"
+      {% if user.authorized_hosts %}
+      authorizedHost: "{{ user.authorized_hosts }}"
+      {% endif %}
+      sshPublicKey: "{{ user.ssh_key }}"
+  loop: "{{ users }}"
+  loop_control:
+    loop_var: user
+
+- name: Ajouter les groupes principaux pour chaque utilisateur
+  ldap_entry:
+    dn: "cn={{ user.primary_group }},ou=groups,{{ ldap_base_dn }}"
+    attributes:
+      objectClass:
+        - posixGroup
+      cn: "{{ user.primary_group }}"
+      gidNumber: "{{ user.uid }}"
+  loop: "{{ users }}"
+  loop_control:
+    loop_var: user
+
+- name: Ajouter les groupes secondaires
+  ldap_entry:
+    dn: "cn={{ group }},ou=groups,{{ ldap_base_dn }}"
+    attributes:
+      objectClass:
+        - groupOfNames
+      cn: "{{ group }}"
+      member: >-
+        {%- for user in users if group in user.groups %}
+        uid={{ user.username }},ou=people,{{ ldap_base_dn }}
+        {%- endfor %}
+  loop: "{{ users | map(attribute='groups') | flatten | unique }}"
+  loop_control:
+        loop_var: group
