@@ -1,0 +1,2 @@
+- name: Appliquer les règles iptables
+  command: iptables-restore < /etc/iptables/rules.v4

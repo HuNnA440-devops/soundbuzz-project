@@ -1,4 +1,4 @@
-- name: Create keyrings directory (if not exists)
+- name: Create keyrings directory
   ansible.builtin.file:
     path: /etc/apt/keyrings
     state: directory
@@ -63,4 +63,3 @@
     - snmpd
     - cron
   notify: start services
-

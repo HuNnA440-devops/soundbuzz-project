@@ -1,0 +1,14 @@
+[Service]
+
+ProtectHome=false
+
+ExecStartPre=
+ExecStartPre=/usr/bin/install -m 770 -o mysql -g mysql -d /var/run/mysqld
+
+ExecStart=
+ExecStart=/usr/sbin/mysqld $MYSQLD_OPTS --basedir=/home/mysql $_WSREP_NEW_CLUSTER $_WSREP_START_POSITION
+
+LimitNOFILE=infinity
+
+Environment="UMASK=0660"
+Environment="UMASK_DIR=0770"
