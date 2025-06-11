@@ -1,11 +1,29 @@
-- name: "create {{item.name}}"
+- name: "Get current command path for {{ item.name }}"
   ansible.builtin.command:
-    cmd: centreon -u admin -p '79Toto77440*' -o CMD -a ADD -v '{{item.name}};check;{{item.path }}/{{ item.value }}'
-  register: alive_result
-  ignore_errors: yes
-  #no_log: yes
+    cmd: centreon -u '{{ centreon_user }}' -p '{{ centreon_passwd }}' -o CMD -a show -v '{{ item.name }}'
+  register: check_result
+  changed_when: false
+  ignore_errors: true
 
-- name: "update {{item.name}}"
+- name: "Parse current path for {{ item.name }}"
+  set_fact:
+    current_command_line: "{{ check_result.stdout | regex_search('check_command_line\\s*:\\s*(.*)', '\\1') }}"
+  when: "'does not exist' not in check_result.stdout and check_result.rc == 0"
+
+- name: "Add command if it doesn't exist"
   ansible.builtin.command:
-    cmd: centreon -u admin -p '79Toto77440*' -o CMD -a SETPARAM -v '{{item.name}};type;check;line;{{item.path }}/{{ item.value }}'
-  when: "'already' in alive_result.stdout"
+    cmd: centreon -u '{{ centreon_user }}' -p '{{ centreon_passwd }}' -o CMD -a ADD -v '{{ item.name }};check;{{ item.path }}/{{ item.value }}'
+  when: "'does not exist' in check_result.stdout or check_result.rc != 0"
+  register: add_result
+  ignore_errors: true
+
+- name: "Update command if the path has changed"
+  ansible.builtin.command:
+    cmd: centreon -u '{{ centreon_user }}' -p '{{ centreon_passwd }}' -o CMD -a SETPARAM -v '{{ item.name }};type;check;line;{{ item.path }}/{{ item.value }}'
+  when:
+    - "'does not exist' not in check_result.stdout"
+    - check_result.rc == 0
+    - current_command_line != (item.path + '/' + item.value)
+  register: update_result
+  ignore_errors: true
+

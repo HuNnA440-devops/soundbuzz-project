@@ -1,3 +1,5 @@
+centreon_user: "admin"
+centreon_passwd: "79Toto77440*"
 centreon_version: "24.10"
 centreon_command:
   - name: "base_host_alive"
