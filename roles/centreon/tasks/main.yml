@@ -4,7 +4,14 @@
     - centreon
     - install
 
-- import_tasks: _configure.yml
+- import_tasks: _configure_commands.yml
   tags:
     - centreon
     - configure
+    - configure_commands
+
+- import_tasks: _configure_services.yml
+  tags:
+    - centreon
+    - configure
+    - configure_services

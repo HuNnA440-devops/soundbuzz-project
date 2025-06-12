@@ -1,0 +1,4 @@
+- name: "start centreon services creation"
+  include_tasks: partials/_create_services.yml
+  with_items: 
+    - "{{ centreon_service }}"

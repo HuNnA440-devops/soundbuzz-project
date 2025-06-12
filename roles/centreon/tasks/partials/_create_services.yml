@@ -1,17 +1,32 @@
-- name: "{{item.name}}"
-  ansible.builtin.command:
-      cmd: "centreon -u admin -p 'centreon' -o {{ item.type }} -a ADD -v {{item.name}};{{item.value | default(omit) }};"
-  register: service_result
+- name: "Vérifier si le service '{{ item.name }}' existe"
+  ansible.builtin.command: >
+    centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}'
+    -o {{ item.type }}
+    -a SHOW
+    -v "{{ item.name }}"
+  register: service_check
+  changed_when: false
+  failed_when: false
+
+
+- name: "Créer le service '{{ item.name }}'"
+  ansible.builtin.command: >
+    centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}'
+    -o {{ item.type }}
+    -a ADD
+    -v "{{ item.name }};{{ item.value }}"
   ignore_errors: yes
+  when: item.name not in service_check.stdout
 
-    #- name: "update {{item.name}}"
-    #ansible.builtin.command:
-    #  cmd: "centreon -u admin -p 'centreon' -o {{ item.type }} -a SETPARAM -v {{item.centreon_service.name}};{{item.centreon_service.value | default(omit) }};"
-    #when: "'exist' in service_result.stdout"
+- name: "Appliquer les paramètres au service '{{ item.name }}'"
+  ansible.builtin.command: >
+    centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}'
+    -o {{ item.type }}
+    -a {{ param.cmds | default("SETPARAM", true) }}
+    -v "{{ item.name }};{{ param.name }};{{ param.value | default('') }}"
+  ignore_errors: yes
+  loop: "{{ item.parameters | default([]) }}"
+  loop_control:
+    loop_var: param
+  when: item.parameters is defined
 
-- name: "set {{ item.0.name }}"
-  ansible.builtin.command:
-      cmd: "centreon -u admin -p 'centreon' -o {{ item.1.type | default(item.0.type) }} -a {{ item.1.cmds | default('SETPARAM') }} -v {{ item.0.name }};{{ item.1.name }};{{ item.1.value }}"
-  with_subelements:
-    - "{{ item }}"
-    - parameters

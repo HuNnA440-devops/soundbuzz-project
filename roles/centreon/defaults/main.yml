@@ -41,7 +41,7 @@ centreon_command:
 
 centreon_service:
   - name: "service-generique-actif"
-    value: "service-generique-actif;service-generique-actif;"
+    value: "service-generique-actif;"
     type: "STPL"
     parameters:
       - name: "check_period"
@@ -69,8 +69,7 @@ centreon_service:
       - name: "icon_image"
         value: "Hardware/services.png"
       - name: "Supervisors"
-        value: ""
-        type: "addcontactgroup"
+        cmds: "addcontactgroup"
   - name: "Ping-Lan-service"
     value: "Ping-Lan;service-generique-actif"
     type: "STPL"
@@ -101,8 +100,8 @@ centreon_service:
         value: "Hardware/services.png"
       - name: "Supervisors"
         cmds: "addcontactgroup"
-  - name: "generic-host;generic-host"
-    value: "generic-host;generic-host;;;;"
+  - name: "generic-host"
+    value: "generic-host;;;;"
     type: "HTPL"
     parameters:
       - name: "check_command"

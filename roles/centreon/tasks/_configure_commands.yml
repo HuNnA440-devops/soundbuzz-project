@@ -1,0 +1,4 @@
+- name: "start centreon commands creation"
+  include_tasks: partials/_commands.yml
+  with_items: 
+    - "{{ centreon_command }}"
