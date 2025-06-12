@@ -35,6 +35,9 @@ centreon_command:
   - name: "OS-Linux-SNMP-Traffic-Global"
     value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=interfaces --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --interface='$_SERVICEFILTER$' --name --add-status --add-traffic --critical-status='$_SERVICECRITICALSTATUS$' --warning-in-traffic='$_SERVICEWARNINGIN$' --critical-in-traffic='$_SERVICECRITICALIN$' --warning-out-traffic='$_SERVICEWARNINGOUT$' --critical-out-traffic='$_SERVICECRITICALOUT$' $_SERVICEEXTRAOPTIONS$"
     path: "$CENTREONPLUGINS$"
+  - name: "OS-linux-SNMP-Disk-Name"
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=storage --hostname=$HOSTADDRESS$ --snmp-version=$_HOSTSNMPVERSION$ --snmp-community=$_HOSTSNMPCOMMUNITY$ $_HOSTOPTION$ --name=$_SERVICEDISKNAME$ --warning-usage=$_SERVICEWARNING$ --critical-usage=$_SERVICECRITICAL$ $_SERVICEOPTION$"
+    path: "$CENTREONPLUGINS$"
 
 centreon_service:
   - name: "service-generique-actif"

@@ -1,29 +1,63 @@
-- name: "Get current command path for {{ item.name }}"
+- name: "Get current Centreon command {{ item.name }}"
   ansible.builtin.command:
-    cmd: centreon -u '{{ centreon_user }}' -p '{{ centreon_passwd }}' -o CMD -a show -v '{{ item.name }}'
+    cmd: centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}' -o CMD -a show -v '{{ item.name }}'
   register: check_result
   changed_when: false
   ignore_errors: true
 
-- name: "Parse current path for {{ item.name }}"
+- name: "Extract current command line for {{ item.name }}"
   set_fact:
-    current_command_line: "{{ check_result.stdout | regex_search('check_command_line\\s*:\\s*(.*)', '\\1') }}"
-  when: "'does not exist' not in check_result.stdout and check_result.rc == 0"
+    current_command_line_raw: >-
+      {{
+        (check_result.stdout_lines
+          | select('match', '^\\d+;')
+          | list
+          | first
+          | default('')
+          | split(';')
+          | last
+        )
+      }}
+  when:
+    - check_result is defined
+    - check_result.rc == 0
+    - check_result.stdout_lines is defined
+    - check_result.stdout_lines | select('match', '^\\d+;') | list | length > 0
 
-- name: "Add command if it doesn't exist"
+- name: "Normalize expected command line"
+  set_fact:
+    expected_command_line_clean: >-
+      {{ (item.path + '/' + item.value)
+         | regex_replace("'", "")         # remove single quotes
+         | regex_replace('\\s+', ' ')     # compress multiple spaces
+         | trim
+      }}
+
+- name: "Normalize current command line"
+  set_fact:
+    current_command_line_clean: >-
+      {{ current_command_line_raw
+         | regex_replace("'", "")
+         | regex_replace('\\s+', ' ')
+         | trim
+      }}
+  when: current_command_line_raw is defined
+
+- name: "Add command {{ item.name }} if it doesn't exist"
   ansible.builtin.command:
-    cmd: centreon -u '{{ centreon_user }}' -p '{{ centreon_passwd }}' -o CMD -a ADD -v '{{ item.name }};check;{{ item.path }}/{{ item.value }}'
+    cmd: centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}' -o CMD -a ADD -v '{{ item.name }};check;{{ item.path }}/{{ item.value }}'
   when: "'does not exist' in check_result.stdout or check_result.rc != 0"
   register: add_result
   ignore_errors: true
 
-- name: "Update command if the path has changed"
+- name: "Update command {{ item.name }} if command line differs"
   ansible.builtin.command:
-    cmd: centreon -u '{{ centreon_user }}' -p '{{ centreon_passwd }}' -o CMD -a SETPARAM -v '{{ item.name }};type;check;line;{{ item.path }}/{{ item.value }}'
+    cmd: centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}' -o CMD -a SETPARAM -v '{{ item.name }};type;check;line;{{ item.path }}/{{ item.value }}'
   when:
-    - "'does not exist' not in check_result.stdout"
     - check_result.rc == 0
-    - current_command_line != (item.path + '/' + item.value)
+    - "'does not exist' not in check_result.stdout"
+    - current_command_line_clean is defined
+    - expected_command_line_clean != current_command_line_clean
   register: update_result
   ignore_errors: true
 

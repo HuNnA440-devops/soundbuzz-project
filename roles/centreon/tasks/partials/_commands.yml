@@ -1,0 +1,39 @@
+- name: "Get current Centreon command {{ item.name }}"
+  ansible.builtin.command:
+    cmd: centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}' -o CMD -a show -v '{{ item.name }}'
+  register: check_result
+  changed_when: false
+  ignore_errors: true
+
+- name: "Contenu de la commande en base"
+  set_fact:
+    current_command_line_raw: >-
+      {{ check_result.stdout_lines[1].split(';')[-1] | default('') }}
+  when: check_result.stdout_lines | length > 1
+
+- name: "Normalize expected command line"
+  set_fact:
+    expected_command_line_clean: >-
+      {{ (item.path + '/' + item.value)
+         | regex_replace("'", "")     
+         | regex_replace('\\s+', ' ')
+         | trim
+      }}
+
+- name: "Update command {{ item.name }} if command line differs"
+  ansible.builtin.command:
+    cmd: centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}' -o CMD -a SETPARAM -v '{{ item.name }};type;check;line;{{ item.path }}/{{ item.value }}'
+  when:
+    - check_result.rc == 0
+    - "'does not exist' not in check_result.stdout"
+    - current_command_line_clean is defined
+    - expected_command_line_clean != current_command_line_raw
+  register: update_result
+  ignore_errors: true
+
+- name: "Add command {{ item.name }} if it doesn't exist"
+  ansible.builtin.command:
+    cmd: centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}' -o CMD -a ADD -v '{{ item.name }};check;{{ item.path }}/{{ item.value }}'
+  when: '"Return code end" in current_command_line_raw'
+  register: add_result
+  ignore_errors: true    
