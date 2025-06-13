@@ -1,6 +1,7 @@
 centreon_user: "admin"
 centreon_passwd: "79Toto77440*"
 centreon_version: "24.10"
+lock: true
 centreon_command:
   - name: "base_host_alive"
     value: 'check_icmp -H $HOSTADDRESS$ -w 3000.0,80% -c 5000.0,100% -p 1'
@@ -105,7 +106,7 @@ centreon_service:
     type: "HTPL"
     parameters:
       - name: "check_command"
-        value: "check_host_alive"
+        value: "base_host_alive"
       - name: "check_period"
         value: "24x7"
       - name: "notification_period"

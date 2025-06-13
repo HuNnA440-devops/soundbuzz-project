@@ -49,6 +49,10 @@
   when: "'does not exist' in check_result.stdout or check_result.rc != 0"
   register: add_result
   ignore_errors: true
+  notify:
+    - generate configuration
+    - test configuration
+    - move configuration
 
 - name: "Update command {{ item.name }} if command line differs"
   ansible.builtin.command:
@@ -60,4 +64,7 @@
     - expected_command_line_clean != current_command_line_clean
   register: update_result
   ignore_errors: true
-
+  notify:
+    - generate configuration
+    - test configuration
+    - move configuration

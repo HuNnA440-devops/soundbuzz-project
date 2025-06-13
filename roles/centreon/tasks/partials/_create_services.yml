@@ -8,15 +8,19 @@
   changed_when: false
   failed_when: false
 
-
 - name: "Créer le service '{{ item.name }}'"
   ansible.builtin.command: >
     centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}'
     -o {{ item.type }}
     -a ADD
     -v "{{ item.name }};{{ item.value }}"
-  ignore_errors: yes
   when: item.name not in service_check.stdout
+  register: create_result
+  ignore_errors: true 
+  notify:
+    - generate configuration
+    - test configuration
+    - move configuration
 
 - name: "Appliquer les paramètres au service '{{ item.name }}'"
   ansible.builtin.command: >
@@ -24,9 +28,16 @@
     -o {{ item.type }}
     -a {{ param.cmds | default("SETPARAM", true) }}
     -v "{{ item.name }};{{ param.name }};{{ param.value | default('') }}"
-  ignore_errors: yes
   loop: "{{ item.parameters | default([]) }}"
   loop_control:
     loop_var: param
-  when: item.parameters is defined
-
+  register: result
+  failed_when: result.rc != 0 and 'Object already exists' not in result.stdout
+  ignore_errors: true
+  when: 
+    - item.parameters is defined
+    - lock | default(false) == false
+  notify:
+    - generate configuration
+    - test configuration
+    - move configuration

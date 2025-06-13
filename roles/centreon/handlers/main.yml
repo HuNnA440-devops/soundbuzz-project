@@ -14,3 +14,17 @@
     - snmpd
     - cron
 
+- name: generate configuration
+  ansible.builtin.command: >
+    centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}'
+    -a pollergenerate -v 1
+
+- name: test configuration
+  ansible.builtin.command: >
+    centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}'
+    -a pollertest -v 1
+
+- name: move configuration
+  ansible.builtin.command: >
+    centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}'
+    -a cfgmove -v 1
