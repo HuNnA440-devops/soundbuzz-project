@@ -1,10 +1,5 @@
 - name: centreon deployement
   hosts: centreon
   become: yes
-  pre_tasks:
-    - name: Install Python
-      raw: sudo apt update && sudo apt install -y python3
-      register: install_python
-      changed_when: install_python.rc == 0
   roles:
     - centreon

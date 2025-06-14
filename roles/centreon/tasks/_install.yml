@@ -39,9 +39,19 @@
     filename: centreon-plugins
     state: present
 
+- name: Ensure non-free repo is enabled
+  lineinfile:
+    path: /etc/apt/sources.list
+    regexp: '^deb http://deb.debian.org/debian/ bookworm main'
+    line: 'deb http://deb.debian.org/debian/ bookworm main non-free-firmware non-free'
+    state: present
+
 - name: Install Centreon central
   ansible.builtin.apt:
-    name: centreon-central
+    name: 
+      - centreon-central 
+      - snmp-mibs-downloader
+      - python3-mysqldb
     state: present
     update_cache: yes
   environment:

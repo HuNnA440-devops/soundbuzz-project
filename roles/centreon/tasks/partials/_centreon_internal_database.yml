@@ -1,0 +1,66 @@
+- name: pre-install
+  stat:
+    path: /etc/mysql/.lizy.mariadb
+  register: test_file
+
+- name: Install Centreon database
+  ansible.builtin.apt:
+    name: centreon-mariadb
+    state: present
+    update_cache: yes
+  environment:
+    DEBIAN_FRONTEND: noninteractive
+
+- name: Start and enable MariaDB service
+  systemd:
+    name: mariadb
+    state: started
+    enabled: true
+
+- name: Set root password
+  mysql_user:
+    name: root
+    password: "{{ mariadb_root_password }}"
+    host: localhost
+    login_unix_socket: /var/run/mysqld/mysqld.sock      
+  when: test_file.stat.exists == false
+
+- file:
+    path: /etc/mysql/.lizy.mariadb
+    state: '{{ "file" if  test_file.stat.exists else "touch"}}'
+    owner: root
+    group: root
+    mode: 0640
+
+- name: Create Centreon user with host-specific grants
+  community.mysql.mysql_user:
+    name: "{{ centreon_db_user }}"
+    password: "{{ centreon_db_password }}"
+    #priv: "{{ item.0 }}.*:ALL"
+    host: "{{ item }}"
+    login_user: root
+    login_password: "{{ mariadb_root_password }}"
+    state: present
+    update_password: on_create
+    column_case_sensitive: false
+    append_privs: false
+  with_items:
+    - "{{ host_list }}"
+
+- name: Grant privileges WITH GRANT OPTION to Centreon user
+  community.mysql.mysql_query:
+    login_user: root
+    login_password: "{{ mariadb_root_password }}"
+    query: >
+      GRANT ALL PRIVILEGES ON {{ item[0] }}.* TO '{{ centreon_db_user }}'@'{{ item[1] }}' WITH GRANT OPTION;
+  with_nested:
+    - "{{ centreon_databases }}"
+    - "{{ host_list }}"
+
+- name: set up .my.cnf file
+  template:
+    src: "root/my.cnf.j2"
+    dest: "~/.my.cnf"
+    owner: root
+    group: root
+    mode: 0600

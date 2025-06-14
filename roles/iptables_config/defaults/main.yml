@@ -13,6 +13,7 @@ iptables_input_tcp_ports:
   - 3000
   - 3100
   - 8085
+  - 8282
 
 iptables_forward_rules:
   - { dest_ip: "172.16.0.97", port: 8000 }
@@ -30,6 +31,7 @@ iptables_forward_rules:
   - { dest_ip: "172.16.0.120", port: 3000 }
   - { dest_ip: "172.16.0.121", port: 3100 }
   - { dest_ip: "172.16.0.125", port: 8085 }
+  - { dest_ip: "172.16.0.130", port: 8282 }
 
 iptables_nat_rules:
   - { port: 8888, dest: "172.16.0.30:8888" }
@@ -47,5 +49,6 @@ iptables_nat_rules:
   - { port: 3100, dest: "172.16.0.121:3100" }
   - { port: 8085, dest: "172.16.0.125:80" }
   - { port: 8000, dest: "172.16.0.97:8000" }
+  - { port: 8282, dest: "172.16.0.130:80" }
 
 iptables_interface: enp7s0

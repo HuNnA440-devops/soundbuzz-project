@@ -1,6 +1,17 @@
 centreon_user: "admin"
+centreon_db_user: "centreon"
+centreon_db_password: "toto"
 centreon_passwd: "79Toto77440*"
+mariadb_root_username: "root"
+mariadb_root_password: "toto"  
 centreon_version: "24.10"
+centreon_databases:
+  - centreon
+  - centreon_storage
+host_list:
+  - localhost
+  - 127.0.0.1
+  - "172.16.0.%"
 lock: true
 centreon_command:
   - name: "base_host_alive"

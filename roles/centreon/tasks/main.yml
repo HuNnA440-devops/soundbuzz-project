@@ -15,3 +15,11 @@
     - centreon
     - configure
     - configure_services
+
+- import_tasks: _configure_centreon_database.yml
+  tags:
+    - centreon
+    - configure
+    - configure_database
+
+

@@ -1,0 +1,3 @@
+- name: "configure centreon internal database"
+  include_tasks: partials/_centreon_internal_database.yml
+  when: centreon_internal_database | default(false) == false

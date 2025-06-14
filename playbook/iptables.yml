@@ -1,0 +1,5 @@
+- name: centreon deployement
+  hosts: routeur
+  become: yes
+  roles:
+    - iptables_config
