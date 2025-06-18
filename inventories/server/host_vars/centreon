@@ -174,28 +174,19 @@ centreon_command:
     command_locked: 1
     command_type: 2
   - name: OS-Linux-SNMP-NTP
-    value: centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=time --hostname=$HOSTADDRESS$
-      --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$
-      --ntp-hostname='$_SERVICENTPADDR$' --ntp-port='$_SERVICENTPPORT$' --warning-offset='$_SERVICEWARNING$'
-      --critical-offset='$_SERVICECRITICAL$' --timezone='$_SERVICETIMEZONE$' $_SERVICEEXTRAOPTIONS$
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=time --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --ntp-hostname='$_SERVICENTPADDR$' --ntp-port='$_SERVICENTPPORT$' --warning-offset='$_SERVICEWARNING$' --critical-offset='$_SERVICECRITICAL$' --timezone='$_SERVICETIMEZONE$' $_SERVICEEXTRAOPTIONS$"
     path: $CENTREONPLUGINS$
     command_activate: 1
     command_locked: 1
     command_type: 2
   - name: App-Protocol-SNMP-HostDiscovery
-    value: centreon_generic_snmp.pl --plugin=os::linux::local::plugin --mode=discovery-snmp
-      --subnet='$_SUBNET$' --snmp-community='$_SNMPCOMMUNITY$' --snmp-version='$_SNMPVERSION$'
-      --snmp-port='$_SNMPPORT$' --snmp-timeout='$_TIMEOUT$' $_EXTRAOPTIONS$
+    value: "centreon_generic_snmp.pl --plugin=os::linux::local::plugin --mode=discovery-snmp --subnet='$_SUBNET$' --snmp-community='$_SNMPCOMMUNITY$' --snmp-version='$_SNMPVERSION$' --snmp-port='$_SNMPPORT$' --snmp-timeout='$_TIMEOUT$' $_EXTRAOPTIONS$"
     path: $CENTREONPLUGINS$
     command_activate: 1
     command_locked: 1
     command_type: 4
   - name: "App-Protocol-SNMPv3-HostDiscovery"
-    value: centreon_generic_snmp.pl --plugin=os::linux::local::plugin --mode=discovery-snmpv3
-      --subnet='$_SUBNET$' --snmp-port='$_SNMPPORT$' --snmp-timeout='$_TIMEOUT$' --snmp-username='$_SNMPUSERNAME$'
-      --authpassphrase='$_SNMPAUTHPASSPHRASE$' --authprotocol='$_SNMPAUTHPROTOCOL$'
-      --privpassphrase='$_SNMPPRIVPASSPHRASE$' --privprotocol='$_SNMPPRIVPROTOCOL$'
-      $_EXTRAOPTIONS$
+    value: "centreon_generic_snmp.pl --plugin=os::linux::local::plugin --mode=discovery-snmpv3 --subnet='$_SUBNET$' --snmp-port='$_SNMPPORT$' --snmp-timeout='$_TIMEOUT$' --snmp-username='$_SNMPUSERNAME$' --authpassphrase='$_SNMPAUTHPASSPHRASE$' --authprotocol='$_SNMPAUTHPROTOCOL$' --privpassphrase='$_SNMPPRIVPASSPHRASE$' --privprotocol='$_SNMPPRIVPROTOCOL$' $_EXTRAOPTIONS$"
     path: $CENTREONPLUGINS$
     command_activate: 1
     command_locked: 1
