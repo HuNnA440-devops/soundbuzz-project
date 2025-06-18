@@ -1,0 +1,203 @@
+centreon_command:
+  - name: OS-Linux-SNMP-Storages-Macro
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-storages --hostname=127.0.0.1 --disco-format"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Storages-Discover
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-storages --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --disco-show"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Interfaces-Macro
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-interfaces --hostname=127.0.0.1 --disco-format"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Interfaces-Discover
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-interfaces --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --disco-show"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Diskspath-Macro
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-diskspath --hostname=127.0.0.1 --disco-format"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Diskspath-Discover
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-diskspath --hostname=$HOSTADDRESS$ --snmp-version=$_HOSTSNMPVERSION$ --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --disco-show"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Processes-Macro
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-processes --hostname=127.0.0.1 --disco-format"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Processes-Discover
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-processes --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --disco-show"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Diskio-Macro
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-diskio --hostname=127.0.0.1 --disco-format"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Diskio-Discover
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=list-diskio --hostname=$HOSTADDRESS$ --snmp-version=$_HOSTSNMPVERSION$ --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --disco-show"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: OS-Linux-SNMP-Swap
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=swap --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning-usage-prct='$_SERVICEWARNING$' --critical-usage-prct='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Memory
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=memory --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning-usage='$_SERVICEWARNING$' --critical-usage='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Load
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=load --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning='$_SERVICEWARNING$' --critical='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Cpu
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=cpu --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning-average='$_SERVICEWARNING$'  --critical-average='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Process-Generic
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=processcount --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --process-name='$_SERVICEPROCESSNAME$' --process-path='$_SERVICEPROCESSPATH$' --process-args='$_SERVICEPROCESSARGS$' --regexp-name --regexp-path --regexp-args --warning='$_SERVICEWARNING$' --critical='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Tcpcon
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=tcpcon --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning='$_SERVICEWARNING$'  --critical='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Cpu-Detailed
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=cpu-detailed --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning-idle='$_SERVICEWARNINGIDLE$'  --critical-idle='$_SERVICECRITICALIDLE$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Packet-Errors-Id
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=interfaces --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --interface='$_SERVICEINTERFACEID$' --add-status --add-errors --warning-in-discard='$_SERVICEWARNINGINDISCARD$' --critical-in-discard='$_SERVICECRITICALINDISCARD$' --warning-out-discard='$_SERVICEWARNINGOUTDISCARD$' --critical-out-discard='$_SERVICECRITICALOUTDISCARD$' --warning-in-error='$_SERVICEWARNINGINERROR$' --critical-in-error='$_SERVICECRITICALINERROR$' --warning-out-error='$_SERVICEWARNINGOUTERROR$' --critical-out-error='$_SERVICECRITICALOUTERROR$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Packet-Errors-Name
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=interfaces --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --interface='^$_SERVICEINTERFACENAME$$$' --name --add-status --add-errors --warning-in-discard='$_SERVICEWARNINGINDISCARD$' --critical-in-discard='$_SERVICECRITICALINDISCARD$' --warning-out-discard='$_SERVICEWARNINGOUTDISCARD$' --critical-out-discard='$_SERVICECRITICALOUTDISCARD$' --warning-in-error='$_SERVICEWARNINGINERROR$' --critical-in-error='$_SERVICECRITICALINERROR$' --warning-out-error='$_SERVICEWARNINGOUTERROR$' --critical-out-error='$_SERVICECRITICALOUTERROR$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Packet-Errors-Global
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=interfaces --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --interface='$_SERVICEFILTER$' --name --add-status --add-errors --critical-status='$_SERVICECRITICALSTATUS$' --warning-in-discard='$_SERVICEWARNINGINDISCARD$' --critical-in-discard='$_SERVICECRITICALINDISCARD$' --warning-out-discard='$_SERVICEWARNINGOUTDISCARD$' --critical-out-discard='$_SERVICECRITICALOUTDISCARD$' --warning-in-error='$_SERVICEWARNINGINERROR$' --critical-in-error='$_SERVICECRITICALINERROR$' --warning-out-error='$_SERVICEWARNINGOUTERROR$' --critical-out-error='$_SERVICECRITICALOUTERROR$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Uptime
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=uptime --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --warning-uptime='$_SERVICEWARNING$' --critical-uptime='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$""
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Inodes-Global
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=inodes --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --diskpath='$_SERVICEFILTER$' --name --regexp --warning-usage='$_SERVICEWARNING$' --critical-usage='$_SERVICECRITICAL$' --filter-device='$_SERVICEFILTERDEVICE$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Disk-Io
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=diskio --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --device '$_SERVICEDISKNAME$' --name --warning-read='$_SERVICEWARNINGREAD$' --critical-read='$_SERVICECRITICALREAD$' --warning-write='$_SERVICEWARNINGWRITE$' --critical-write='$_SERVICECRITICALWRITE$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Traffic-Global
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=interfaces --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --interface='$_SERVICEFILTER$' --name --add-status --add-traffic --critical-status='$_SERVICECRITICALSTATUS$' --warning-in-traffic='$_SERVICEWARNINGIN$' --critical-in-traffic='$_SERVICECRITICALIN$' --warning-out-traffic='$_SERVICEWARNINGOUT$' --critical-out-traffic='$_SERVICECRITICALOUT$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Traffic-Id
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=interfaces --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --interface='$_SERVICEINTERFACEID$' --add-status --add-traffic --warning-in-traffic='$_SERVICEWARNINGIN$' --critical-in-traffic='$_SERVICECRITICALIN$' --warning-out-traffic='$_SERVICEWARNINGOUT$' --critical-out-traffic='$_SERVICECRITICALOUT$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Traffic-Name
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=interfaces --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --interface='^$_SERVICEINTERFACENAME$$$' --name --add-status --add-traffic --warning-in-traffic='$_SERVICEWARNINGIN$' --critical-in-traffic='$_SERVICECRITICALIN$' --warning-out-traffic='$_SERVICEWARNINGOUT$' --critical-out-traffic='$_SERVICECRITICALOUT$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Disk-Global
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=storage --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --storage='$_SERVICEFILTER$' --name --regexp --display-transform-src='$_SERVICETRANSFORMSRC$' --display-transform-dst='$_SERVICETRANSFORMDST$' --warning-usage='$_SERVICEWARNING$' --critical-usage='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Disk-Id
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=storage --hostname=$HOSTADDRESS$ --snmp-version=$_HOSTSNMPVERSION$ --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --storage '$_SERVICEDISKID$' --display-transform-src='$_SERVICETRANSFORMSRC$' --display-transform-dst='$_SERVICETRANSFORMDST$' --warning-usage='$_SERVICEWARNING$' --critical-usage='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-Disk-Name
+    value: "centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=storage --hostname=$HOSTADDRESS$ --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$ --storage '$_SERVICEDISKNAME$' --name --display-transform-src='$_SERVICETRANSFORMSRC$' --display-transform-dst='$_SERVICETRANSFORMDST$' --warning-usage='$_SERVICEWARNING$' --critical-usage='$_SERVICECRITICAL$' $_SERVICEEXTRAOPTIONS$"
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: OS-Linux-SNMP-NTP
+    value: centreon_linux_snmp.pl --plugin=os::linux::snmp::plugin --mode=time --hostname=$HOSTADDRESS$
+      --snmp-version='$_HOSTSNMPVERSION$' --snmp-community='$_HOSTSNMPCOMMUNITY$' $_HOSTSNMPEXTRAOPTIONS$
+      --ntp-hostname='$_SERVICENTPADDR$' --ntp-port='$_SERVICENTPPORT$' --warning-offset='$_SERVICEWARNING$'
+      --critical-offset='$_SERVICECRITICAL$' --timezone='$_SERVICETIMEZONE$' $_SERVICEEXTRAOPTIONS$
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 2
+  - name: App-Protocol-SNMP-HostDiscovery
+    value: centreon_generic_snmp.pl --plugin=os::linux::local::plugin --mode=discovery-snmp
+      --subnet='$_SUBNET$' --snmp-community='$_SNMPCOMMUNITY$' --snmp-version='$_SNMPVERSION$'
+      --snmp-port='$_SNMPPORT$' --snmp-timeout='$_TIMEOUT$' $_EXTRAOPTIONS$
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+  - name: App-Protocol-SNMPv3-HostDiscovery
+    value: centreon_generic_snmp.pl --plugin=os::linux::local::plugin --mode=discovery-snmpv3
+      --subnet='$_SUBNET$' --snmp-port='$_SNMPPORT$' --snmp-timeout='$_TIMEOUT$' --snmp-username='$_SNMPUSERNAME$'
+      --authpassphrase='$_SNMPAUTHPASSPHRASE$' --authprotocol='$_SNMPAUTHPROTOCOL$'
+      --privpassphrase='$_SNMPPRIVPASSPHRASE$' --privprotocol='$_SNMPPRIVPROTOCOL$'
+      $_EXTRAOPTIONS$
+    path: $CENTREONPLUGINS$
+    command_activate: 1
+    command_locked: 1
+    command_type: 4
+
