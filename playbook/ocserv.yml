@@ -4,3 +4,7 @@
   become: true
   roles:
     - role: ocserv
+    - role: iptables_config
+    - role: clamav
+    - role: c-icap
+    - role: squid

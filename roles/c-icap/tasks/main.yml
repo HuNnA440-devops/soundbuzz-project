@@ -1,13 +1,3 @@
----
-- name: Installer c-icap et le module clamav
-  apt:
-    name:
-      - c-icap
-      - c-icap-modules
-      - libicapapi-dev
-    state: present
-    update_cache: true
-
 - name: Déployer le fichier de configuration principal
   template:
     src: c-icap.conf.j2
@@ -26,9 +16,10 @@
     mode: '0644'
   notify: redémarrer c-icap
 
-- name: Activer et démarrer c-icap
+# Au lieu de démarrer directement ici, on le fait via un handler
+- name: S'assurer que le service c-icap est activé
   systemd:
     name: c-icap
     enabled: true
-    state: started
-
+    state: stopped
+  changed_when: false

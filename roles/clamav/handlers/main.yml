@@ -1,6 +1,10 @@
----
+- name: update virus database
+  command: freshclam
+  notify: redémarrer clamav-daemon
+
 - name: redémarrer clamav-daemon
   systemd:
     name: clamav-daemon
+    enabled: true
     state: restarted
 

@@ -1,0 +1,5 @@
+---
+- name: redémarrer squid
+  systemd:
+    name: squid
+    state: restarted

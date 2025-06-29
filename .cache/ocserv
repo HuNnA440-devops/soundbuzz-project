@@ -31,24 +31,24 @@
         "root": "UUID=b8b426e8-5fa1-40f9-8e99-54262686b57a"
     },
     "ansible_date_time": {
-        "date": "2025-06-28",
-        "day": "28",
-        "epoch": "1751146948",
-        "epoch_int": "1751146948",
-        "hour": "23",
-        "iso8601": "2025-06-28T21:42:28Z",
-        "iso8601_basic": "20250628T234228399643",
-        "iso8601_basic_short": "20250628T234228",
-        "iso8601_micro": "2025-06-28T21:42:28.399643Z",
-        "minute": "42",
+        "date": "2025-06-29",
+        "day": "29",
+        "epoch": "1751217825",
+        "epoch_int": "1751217825",
+        "hour": "19",
+        "iso8601": "2025-06-29T17:23:45Z",
+        "iso8601_basic": "20250629T192345058950",
+        "iso8601_basic_short": "20250629T192345",
+        "iso8601_micro": "2025-06-29T17:23:45.058950Z",
+        "minute": "23",
         "month": "06",
-        "second": "28",
-        "time": "23:42:28",
+        "second": "45",
+        "time": "19:23:45",
         "tz": "CEST",
         "tz_dst": "CEST",
         "tz_offset": "+0200",
-        "weekday": "samedi",
-        "weekday_number": "6",
+        "weekday": "dimanche",
+        "weekday_number": "0",
         "weeknumber": "25",
         "year": "2025"
     },
@@ -395,7 +395,7 @@
         "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         "PWD": "/home/user",
         "SHELL": "/bin/bash",
-        "SUDO_COMMAND": "/bin/sh -c echo BECOME-SUCCESS-pedtjgmsfrhnmokhakrriencwcoeyxfk ; /usr/bin/python3",
+        "SUDO_COMMAND": "/bin/sh -c echo BECOME-SUCCESS-srxqansggjawrwuaphmiioqifwziwtpv ; /usr/bin/python3",
         "SUDO_GID": "1000",
         "SUDO_UID": "1000",
         "SUDO_USER": "user",
@@ -439,9 +439,9 @@
         "type": "loopback"
     },
     "ansible_loadavg": {
-        "15m": 0.021484375,
-        "1m": 0.3203125,
-        "5m": 0.06640625
+        "15m": 0.0234375,
+        "1m": 0.080078125,
+        "5m": 0.01904296875
     },
     "ansible_local": {},
     "ansible_locally_reachable_ips": {
@@ -461,16 +461,16 @@
     "ansible_lvm": "N/A",
     "ansible_machine": "x86_64",
     "ansible_machine_id": "003d0c50961c48a09c55805b15ed8d3e",
-    "ansible_memfree_mb": 3679,
+    "ansible_memfree_mb": 1620,
     "ansible_memory_mb": {
         "nocache": {
-            "free": 3775,
-            "used": 136
+            "free": 2333,
+            "used": 1578
         },
         "real": {
-            "free": 3679,
+            "free": 1620,
             "total": 3911,
-            "used": 232
+            "used": 2291
         },
         "swap": {
             "cached": 0,
@@ -482,18 +482,18 @@
     "ansible_memtotal_mb": 3911,
     "ansible_mounts": [
         {
-            "block_available": 543341,
+            "block_available": 441801,
             "block_size": 4096,
             "block_total": 973913,
-            "block_used": 430572,
+            "block_used": 532112,
             "device": "/dev/vda2",
             "fstype": "ext4",
-            "inode_available": 210836,
+            "inode_available": 205497,
             "inode_total": 245520,
-            "inode_used": 34684,
+            "inode_used": 40023,
             "mount": "/",
             "options": "rw,relatime,errors=remount-ro",
-            "size_available": 2225524736,
+            "size_available": 1809616896,
             "size_total": 3989147648,
             "uuid": "b8b426e8-5fa1-40f9-8e99-54262686b57a"
         },
@@ -579,7 +579,7 @@
     "ansible_system_capabilities": [],
     "ansible_system_capabilities_enforced": "False",
     "ansible_system_vendor": "QEMU",
-    "ansible_uptime_seconds": 12740,
+    "ansible_uptime_seconds": 83617,
     "ansible_user_dir": "/root",
     "ansible_user_gecos": "root",
     "ansible_user_gid": 0,

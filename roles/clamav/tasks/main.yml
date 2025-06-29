@@ -1,4 +1,3 @@
----
 - name: Installer ClamAV et ses composants
   apt:
     name:
@@ -6,14 +5,14 @@
       - clamav-daemon
     state: present
     update_cache: true
+  notify: update virus database
 
-- name: Mettre à jour la base de données ClamAV
+- name: Vérifier si la base ClamAV existe déjà
+  stat:
+    path: /var/lib/clamav/main.cvd
+  register: clamav_db
+
+- name: Mettre à jour la base de données ClamAV (seulement si absente)
   command: freshclam
+  when: not clamav_db.stat.exists
   notify: redémarrer clamav-daemon
-
-- name: Activer et démarrer le service clamav-daemon
-  systemd:
-    name: clamav-daemon
-    enabled: true
-    state: started
-

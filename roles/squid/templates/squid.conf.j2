@@ -1,0 +1,32 @@
+http_port {{ squid_http_port }}
+
+{% if squid_proxy_mode == "intercept" %}
+http_port {{ squid_transparent_port }} intercept
+{% endif %}
+
+visible_hostname {{ squid_visible_hostname }}
+
+# ACLs
+{% for net in squid_allowed_networks %}
+acl localnet src {{ net }}
+{% endfor %}
+http_access allow localnet
+http_access deny all
+
+# ICAP
+{% if squid_enable_icap %}
+icap_enable on
+icap_preview_enable on
+icap_preview_size 1024
+icap_send_client_ip on
+{% if squid_icap_send_username %}
+icap_send_username on
+{% endif %}
+icap_client_username_header X-Client-Username
+icap_service service_req reqmod_precache bypass=1 icap://{{ icap_server_host }}:{{ icap_server_port }}/reqmod
+icap_service service_resp respmod_precache bypass=0 icap://{{ icap_server_host }}:{{ icap_server_port }}/respmod
+adaptation_access service_req allow all
+adaptation_access service_resp allow all
+{% endif %}
+
+access_log /var/log/squid/access.log squid

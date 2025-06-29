@@ -1,0 +1,21 @@
+---
+- name: Installer squid
+  apt:
+    name: squid
+    state: present
+    update_cache: yes
+
+- name: Déployer la configuration de squid
+  template:
+    src: squid.conf.j2
+    dest: /etc/squid/squid.conf
+    owner: root
+    group: root
+    mode: '0644'
+  notify: redémarrer squid
+
+- name: Activer et démarrer squid
+  systemd:
+    name: squid
+    enabled: true
+    state: started

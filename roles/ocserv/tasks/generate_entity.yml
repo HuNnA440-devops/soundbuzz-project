@@ -1,0 +1,22 @@
+- name: Générer la clé privée pour {{ entity.name }}
+  command: openssl genrsa -out {{ ca_client_dir }}/{{ entity.name }}-key.pem 4096
+  args:
+    creates: "{{ ca_client_dir }}/{{ entity.name }}-key.pem"
+
+- name: Générer le CSR pour {{ entity.name }}
+  command: >
+    openssl req -new -key {{ ca_client_dir }}/{{ entity.name }}-key.pem
+    -out {{ ca_client_dir }}/{{ entity.name }}.csr
+    -subj "/C=FR/ST=Paris/L=Paris/O=MyVPN/CN={{ entity.cn }}"
+  args:
+    creates: "{{ ca_client_dir }}/{{ entity.name }}.csr"
+
+- name: Signer le certificat de {{ entity.name }}
+  command: >
+    openssl x509 -req -in {{ ca_client_dir }}/{{ entity.name }}.csr
+    -CA {{ ca_cert_path }} -CAkey {{ ca_dir }}/private/ca-key.pem
+    -CAcreateserial -out {{ ca_client_dir }}/{{ entity.name }}-cert.pem
+    -days 3650 -sha256
+  args:
+    creates: "{{ ca_client_dir }}/{{ entity.name }}-cert.pem"
+

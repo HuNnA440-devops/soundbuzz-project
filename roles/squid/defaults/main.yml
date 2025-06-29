@@ -1,0 +1,5 @@
+---
+squid_http_port: 3128
+squid_transparent_port: 3129
+icap_server_host: 127.0.0.1
+icap_server_port: 1344
