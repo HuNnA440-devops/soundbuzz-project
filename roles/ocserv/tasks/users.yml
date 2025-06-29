@@ -1,0 +1,12 @@
+- name: Ensure client output directory exists
+  file:
+    path: "{{ ca_client_dir }}"
+    state: directory
+    mode: '0755'
+
+- name: Generate client certificates
+  include_tasks: generate_user.yml
+  loop: "{{ ca_users }}"
+  loop_control:
+    loop_var: user
+

@@ -1,0 +1,1470 @@
+centreon_service:
+- name: generic-active-host
+  type: HTPL
+  value: generic-active-host;;;;
+  parameters:
+  - name: check_period
+    value: 24x7
+  - name: host_active_checks_enabled
+    value: '1'
+  - name: host_passive_checks_enabled
+    value: '0'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_snmp_community
+    value: public
+  - name: host_snmp_version
+    value: 2c
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: check_command
+    cmds: setparam
+    value: base_host_alive
+- name: generic-active-host-custom
+  type: HTPL
+  value: generic-active-host;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: generic-active-host-custom
+    cmds: addtemplate
+    value: generic-active-host
+- name: generic-passive-host
+  type: HTPL
+  value: generic-passive-host;;;;
+  parameters:
+  - name: check_period
+    value: 24x7
+  - name: host_active_checks_enabled
+    value: '0'
+  - name: host_passive_checks_enabled
+    value: '1'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: check_command
+    cmds: setparam
+    value: App-Monitoring-Centreon-Host-Dummy
+- name: generic-passive-host-custom
+  type: HTPL
+  value: generic-passive-host;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: generic-passive-host-custom
+    cmds: addtemplate
+    value: generic-passive-host
+- name: generic-dummy-host
+  type: HTPL
+  value: generic-dummy-host;;;;
+  parameters:
+  - name: check_period
+    value: 24x7
+  - name: host_active_checks_enabled
+    value: '1'
+  - name: host_passive_checks_enabled
+    value: '0'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: check_command
+    cmds: setparam
+    value: App-Monitoring-Centreon-Host-Dummy
+- name: generic-dummy-host-custom
+  type: HTPL
+  value: generic-dummy-host;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: generic-dummy-host-custom
+    cmds: addtemplate
+    value: generic-dummy-host
+- name: Generic-Active-Cloud-Host
+  type: HTPL
+  value: Generic-Active-Cloud-Host;;;;
+  parameters:
+  - name: check_period
+    value: 24x7
+  - name: host_active_checks_enabled
+    value: '1'
+  - name: host_passive_checks_enabled
+    value: '0'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: check_command
+    cmds: setparam
+    value: base_host_alive
+- name: Generic-Active-Cloud-Host-custom
+  type: HTPL
+  value: Generic-Active-Cloud-Host;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: Generic-Active-Cloud-Host-custom
+    cmds: addtemplate
+    value: Generic-Active-Cloud-Host
+- name: App-DB-MySQL
+  type: HTPL
+  value: Template to check MySQL and MariaDB databases;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: App-DB-MySQL
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: App-DB-MySQL-custom
+  type: HTPL
+  value: Template to check MySQL and MariaDB databases;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: App-DB-MySQL-custom
+    cmds: addtemplate
+    value: App-DB-MySQL
+- name: OS-Linux-SNMP
+  type: HTPL
+  value: Template to check Linux server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_snmp_version
+    value: 2c
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: OS-Linux-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: OS-Linux-SNMP-custom
+  type: HTPL
+  value: Template to check Linux server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: OS-Linux-SNMP-custom
+    cmds: addtemplate
+    value: OS-Linux-SNMP
+- name: App-Protocol-HTTP
+  type: HTPL
+  value: Template to check an HTTP Server;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: App-Protocol-HTTP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: App-Protocol-HTTP-custom
+  type: HTPL
+  value: Template to check an HTTP Server;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: App-Protocol-HTTP-custom
+    cmds: addtemplate
+    value: App-Protocol-HTTP
+- name: OS-Windows-SNMP
+  type: HTPL
+  value: Template to check Windows server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: OS-Windows-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: OS-Windows-SNMP-custom
+  type: HTPL
+  value: Template to check Windows server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: OS-Windows-SNMP-custom
+    cmds: addtemplate
+    value: OS-Windows-SNMP
+- name: OS-Mac-SNMP
+  type: HTPL
+  value: Template to check Mac server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: OS-Mac-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: OS-Mac-SNMP-custom
+  type: HTPL
+  value: Template to check Mac server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: OS-Mac-SNMP-custom
+    cmds: addtemplate
+    value: OS-Mac-SNMP
+- name: OS-FreeBSD-SNMP
+  type: HTPL
+  value: Template to check FreeBSD server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: OS-FreeBSD-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: OS-FreeBSD-SNMP-custom
+  type: HTPL
+  value: Template to check FreeBSD server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: OS-FreeBSD-SNMP-custom
+    cmds: addtemplate
+    value: OS-FreeBSD-SNMP
+- name: OS-Hpux-SNMP
+  type: HTPL
+  value: Template to check HP-UX server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: OS-Hpux-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: OS-Hpux-SNMP-custom
+  type: HTPL
+  value: Template to check HP-UX server using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: OS-Hpux-SNMP-custom
+    cmds: addtemplate
+    value: OS-Hpux-SNMP
+- name: Net-Cisco-Standard-SNMP
+  type: HTPL
+  value: Template to check Cisco (2800, 2900, Nexus,...) using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: Net-Cisco-Standard-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: Net-Cisco-Standard-SNMP-custom
+  type: HTPL
+  value: Template to check Cisco (2800, 2900, Nexus,...) using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: Net-Cisco-Standard-SNMP-custom
+    cmds: addtemplate
+    value: Net-Cisco-Standard-SNMP
+- name: Net-HP-Standard-SNMP
+  type: HTPL
+  value: Template to check HP Standard devices using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: Net-HP-Standard-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: Net-HP-Standard-SNMP-custom
+  type: HTPL
+  value: Template to check HP Standard devices using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: Net-HP-Standard-SNMP-custom
+    cmds: addtemplate
+    value: Net-HP-Standard-SNMP
+- name: Net-PaloAlto-Standard-SNMP
+  type: HTPL
+  value: Template to check Palo Alto Firewall using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: Net-PaloAlto-Standard-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: Net-PaloAlto-Standard-SNMP-custom
+  type: HTPL
+  value: Template to check Palo Alto Firewall using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: Net-PaloAlto-Standard-SNMP-custom
+    cmds: addtemplate
+    value: Net-PaloAlto-Standard-SNMP
+- name: Net-Hp-Procurve-SNMP
+  type: HTPL
+  value: Template to check HP Procurve Switches using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: Net-Hp-Procurve-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: Net-Hp-Procurve-SNMP-custom
+  type: HTPL
+  value: Template to check HP Procurve Switches using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: Net-Hp-Procurve-SNMP-custom
+    cmds: addtemplate
+    value: Net-Hp-Procurve-SNMP
+- name: Net-Mrv-Optiswitch-SNMP
+  type: HTPL
+  value: Template to check MRV OptiSwitch equipments using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: Net-Mrv-Optiswitch-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: Net-Mrv-Optiswitch-SNMP-custom
+  type: HTPL
+  value: Template to check MRV OptiSwitch equipments using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: Net-Mrv-Optiswitch-SNMP-custom
+    cmds: addtemplate
+    value: Net-Mrv-Optiswitch-SNMP
+- name: Net-Redback-SNMP
+  type: HTPL
+  value: Template to check Redback devices using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: Net-Redback-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: Net-Redback-SNMP-custom
+  type: HTPL
+  value: Template to check Redback devices using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: Net-Redback-SNMP-custom
+    cmds: addtemplate
+    value: Net-Redback-SNMP
+- name: Net-Silverpeak-SNMP
+  type: HTPL
+  value: Template to check Silverpeak ECX series using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: Net-Silverpeak-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: Net-Silverpeak-SNMP-custom
+  type: HTPL
+  value: Template to check Silverpeak ECX series using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: Net-Silverpeak-SNMP-custom
+    cmds: addtemplate
+    value: Net-Silverpeak-SNMP
+- name: Net-Stonesoft-SNMP
+  type: HTPL
+  value: Template to check Stonesoft Firewall using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: Net-Stonesoft-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: Net-Stonesoft-SNMP-custom
+  type: HTPL
+  value: Template to check Stonesoft Firewall using SNMP protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: Net-Stonesoft-SNMP-custom
+    cmds: addtemplate
+    value: Net-Stonesoft-SNMP
+- name: App-Protocol-SNMP
+  type: HTPL
+  value: Template to check specifique OID using SNMP;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: App-Protocol-SNMP
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: App-Protocol-SNMP-custom
+  type: HTPL
+  value: Template to check specifique OID using SNMP;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: App-Protocol-SNMP-custom
+    cmds: addtemplate
+    value: App-Protocol-SNMP
+- name: App-Protocol-SNMP-Only
+  type: HTPL
+  value: Template to check snmp protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: check_command
+    cmds: setparam
+    value: App-Protocol-SNMP-Host
+  - name: App-Protocol-SNMP-Only
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: App-Protocol-SNMP-Only-custom
+  type: HTPL
+  value: Template to check snmp protocol;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: App-Protocol-SNMP-Only-custom
+    cmds: addtemplate
+    value: App-Protocol-SNMP-Only
+- name: App-Protocol-DNS
+  type: HTPL
+  value: Template to check a DNS Server;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 1
+  - name: App-Protocol-DNS
+    cmds: addtemplate
+    value: generic-active-host-custom
+- name: App-Protocol-DNS-custom
+  type: HTPL
+  value: Template to check a DNS Server;;;;
+  parameters:
+  - name: host_active_checks_enabled
+    value: '2'
+  - name: host_passive_checks_enabled
+    value: '2'
+  - name: host_checks_enabled
+    value: '2'
+  - name: host_obsess_over_host
+    value: '2'
+  - name: host_check_freshness
+    value: '2'
+  - name: host_event_handler_enabled
+    value: '2'
+  - name: host_flap_detection_enabled
+    value: '2'
+  - name: host_process_perf_data
+    value: '2'
+  - name: host_retain_status_information
+    value: '2'
+  - name: host_retain_nonstatus_information
+    value: '2'
+  - name: host_notifications_enabled
+    value: '2'
+  - name: host_activate
+    value: '1'
+  - name: host_locked
+    value: 0
+  - name: App-Protocol-DNS-custom
+    cmds: addtemplate
+    value: App-Protocol-DNS

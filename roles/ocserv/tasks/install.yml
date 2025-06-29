@@ -1,0 +1,63 @@
+- name: Install ocserv
+  apt:
+    name: "{{ ocserv_packages }}"
+    state: present
+    update_cache: true
+  register: task_result
+  retries: 3
+  delay: 2
+  until: task_result is succeeded
+  tags: 
+    - install
+
+- name: Create config directory for ocserv
+  file:
+    path: /etc/ocserv/ssl
+    state: directory
+    owner: root
+    group: root
+    mode: '0755'
+
+- name: Copy server certificate
+  copy:
+    src: vpn.kiabakala.org.pem
+    dest: "{{ ocserv_server_cert }}"
+    owner: root
+    group: root
+    mode: '0600'
+
+- name: Copy server key
+  copy:
+    src: vpn.kiabakala.org.key
+    dest: "{{ ocserv_server_key }}"
+    owner: root
+    group: root
+    mode: '0600'
+
+      #- name: Copy CA certificate
+      #  copy:
+      #    src: ca-cert.pem
+      #    dest: /etc/ocserv/ssl/ca-cert.pem
+      #    owner: root
+      #    group: root
+      #    mode: '0644'
+
+- name: Configure ocserv
+  template:
+    src: 'etc/ocserv/ocserv.conf.j2'
+    dest: '/etc/ocserv/ocserv.conf'
+    owner: root
+    group: root
+    mode: 0750
+  #with_items: "{{ocserv_config}}"
+  notify: 
+    - ocserv enable
+    - ocserv reload
+    - ocserv start
+
+- name: "starting ocserv server"
+  systemd:
+    name: ocserv
+    daemon_reload: yes
+    state: restarted
+    enabled: yes

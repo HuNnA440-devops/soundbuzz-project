@@ -1,5 +1,5 @@
 - name: centreon deployement
-  hosts: centreon
+  hosts: all
   become: yes
   roles:
     - centreon

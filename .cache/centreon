@@ -4,7 +4,7 @@
         "172.16.0.130"
     ],
     "ansible_all_ipv6_addresses": [
-        "fe80::5054:ff:fe56:c993"
+        "fe80::5054:ff:fe26:df8c"
     ],
     "ansible_apparmor": {
         "status": "enabled"
@@ -29,25 +29,25 @@
         "root": "UUID=b8b426e8-5fa1-40f9-8e99-54262686b57a"
     },
     "ansible_date_time": {
-        "date": "2025-06-14",
-        "day": "14",
-        "epoch": "1749937718",
-        "epoch_int": "1749937718",
-        "hour": "23",
-        "iso8601": "2025-06-14T21:48:38Z",
-        "iso8601_basic": "20250614T234838259209",
-        "iso8601_basic_short": "20250614T234838",
-        "iso8601_micro": "2025-06-14T21:48:38.259209Z",
-        "minute": "48",
+        "date": "2025-06-25",
+        "day": "25",
+        "epoch": "1750841676",
+        "epoch_int": "1750841676",
+        "hour": "10",
+        "iso8601": "2025-06-25T08:54:36Z",
+        "iso8601_basic": "20250625T105436241265",
+        "iso8601_basic_short": "20250625T105436",
+        "iso8601_micro": "2025-06-25T08:54:36.241265Z",
+        "minute": "54",
         "month": "06",
-        "second": "38",
-        "time": "23:48:38",
+        "second": "36",
+        "time": "10:54:36",
         "tz": "CEST",
         "tz_dst": "CEST",
         "tz_offset": "+0200",
-        "weekday": "samedi",
-        "weekday_number": "6",
-        "weeknumber": "23",
+        "weekday": "mercredi",
+        "weekday_number": "3",
+        "weeknumber": "25",
         "year": "2025"
     },
     "ansible_default_ipv4": {
@@ -56,7 +56,7 @@
         "broadcast": "172.16.0.255",
         "gateway": "172.16.0.254",
         "interface": "ens3",
-        "macaddress": "52:54:00:56:c9:93",
+        "macaddress": "52:54:00:26:df:8c",
         "mtu": 1500,
         "netmask": "255.255.255.0",
         "network": "172.16.0.0",
@@ -350,12 +350,12 @@
         },
         "ipv6": [
             {
-                "address": "fe80::5054:ff:fe56:c993",
+                "address": "fe80::5054:ff:fe26:df8c",
                 "prefix": "64",
                 "scope": "link"
             }
         ],
-        "macaddress": "52:54:00:56:c9:93",
+        "macaddress": "52:54:00:26:df:8c",
         "module": "virtio_net",
         "mtu": 1500,
         "pciid": "virtio0",
@@ -371,7 +371,7 @@
         "PATH": "/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
         "PWD": "/home/user",
         "SHELL": "/bin/bash",
-        "SUDO_COMMAND": "/bin/sh -c echo BECOME-SUCCESS-yvmfipbiqjdilrpifhqqmgzjslmvdkzb ; /usr/bin/python3",
+        "SUDO_COMMAND": "/bin/sh -c echo BECOME-SUCCESS-onnkkprjyzohoxvprukzfynakwsoczcd ; /usr/bin/python3",
         "SUDO_GID": "1000",
         "SUDO_UID": "1000",
         "SUDO_USER": "user",
@@ -385,8 +385,8 @@
     "ansible_hostname": "central",
     "ansible_hostnqn": "",
     "ansible_interfaces": [
-        "ens3",
-        "lo"
+        "lo",
+        "ens3"
     ],
     "ansible_is_chroot": false,
     "ansible_iscsi_iqn": "",
@@ -414,9 +414,9 @@
         "type": "loopback"
     },
     "ansible_loadavg": {
-        "15m": 1.13427734375,
-        "1m": 0.03271484375,
-        "5m": 0.09814453125
+        "15m": 0.13232421875,
+        "1m": 0.5244140625,
+        "5m": 0.28564453125
     },
     "ansible_local": {},
     "ansible_locally_reachable_ips": {
@@ -427,29 +427,23 @@
         ],
         "ipv6": [
             "::1",
-            "fe80::5054:ff:fe56:c993"
+            "fe80::5054:ff:fe26:df8c"
         ]
     },
-    "ansible_lsb": {
-        "codename": "bookworm",
-        "description": "Debian GNU/Linux 12 (bookworm)",
-        "id": "Debian",
-        "major_release": "12",
-        "release": "12"
-    },
+    "ansible_lsb": {},
     "ansible_lvm": "N/A",
     "ansible_machine": "x86_64",
     "ansible_machine_id": "003d0c50961c48a09c55805b15ed8d3e",
-    "ansible_memfree_mb": 2693,
+    "ansible_memfree_mb": 3463,
     "ansible_memory_mb": {
         "nocache": {
-            "free": 3391,
-            "used": 520
+            "free": 3773,
+            "used": 138
         },
         "real": {
-            "free": 2693,
+            "free": 3463,
             "total": 3911,
-            "used": 1218
+            "used": 448
         },
         "swap": {
             "cached": 0,
@@ -461,18 +455,18 @@
     "ansible_memtotal_mb": 3911,
     "ansible_mounts": [
         {
-            "block_available": 4228473,
+            "block_available": 4650284,
             "block_size": 4096,
             "block_total": 5103902,
-            "block_used": 875429,
+            "block_used": 453618,
             "device": "/dev/vda2",
             "fstype": "ext4",
-            "inode_available": 1183533,
+            "inode_available": 1227506,
             "inode_total": 1259280,
-            "inode_used": 75747,
+            "inode_used": 31774,
             "mount": "/",
             "options": "rw,relatime,errors=remount-ro",
-            "size_available": 17319825408,
+            "size_available": 19047563264,
             "size_total": 20905582592,
             "uuid": "b8b426e8-5fa1-40f9-8e99-54262686b57a"
         },
@@ -517,7 +511,7 @@
     "ansible_processor_vcpus": 2,
     "ansible_product_name": "Standard PC (i440FX + PIIX, 1996)",
     "ansible_product_serial": "NA",
-    "ansible_product_uuid": "b843641d-add7-4a8e-98ba-433be3e7f5bb",
+    "ansible_product_uuid": "731b691f-f2d4-4802-ba7c-0cb4f5653a31",
     "ansible_product_version": "pc-i440fx-7.2",
     "ansible_python": {
         "executable": "/usr/bin/python3",
@@ -558,7 +552,7 @@
     "ansible_system_capabilities": [],
     "ansible_system_capabilities_enforced": "False",
     "ansible_system_vendor": "QEMU",
-    "ansible_uptime_seconds": 16783,
+    "ansible_uptime_seconds": 337,
     "ansible_user_dir": "/root",
     "ansible_user_gecos": "root",
     "ansible_user_gid": 0,

@@ -1,31 +1,14 @@
-- name: Install ocserv
-  apt:
-    name: "{{ ocserv_packages }}"
-    state: present
-    update_cache: true
-  register: task_result
-  retries: 3
-  delay: 2
-  until: task_result is succeeded
+---
+
+- import_tasks: install.yml
   tags: 
     - install
+    - config
 
-- name: Configure ocserv
-  template:
-    src: 'etc/ocserv.j2'
-    dest: '/etc/ocserv/ocserv.conf'
-    owner: root
-    group: root
-    mode: 0750
-  with_items: "{{ocserv_config}}"
-  notify: 
-    - ocserv enable
-    - ocserv reload
-    - ocserv start
+- import_tasks: ca.yml
+  tags: 
+    - ca
 
-- name: "starting ocserv server"
-  systemd:
-    name: ocserv
-    daemon_reload: yes
-    state: restarted
-    enabled: yes
+- import_tasks: users.yml
+  tags:
+    - users

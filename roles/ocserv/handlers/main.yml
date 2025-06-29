@@ -1,0 +1,17 @@
+---
+- name: ocserv enable
+  ansible.builtin.systemd:
+    name: ocserv
+    enabled: true
+
+- name: ocserv start
+  ansible.builtin.systemd:
+    name: ocserv
+    state: started
+
+- name: ocserv reload
+  ansible.builtin.systemd:
+    name: ocserv
+    state: reloaded
+    daemon_reload: yes
+

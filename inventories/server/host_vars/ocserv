@@ -1,0 +1,26 @@
+ocserv_auth: "certificate"
+ocserv_tcp_port: 443
+ocserv_udp_port: 443
+tls_priorities: "SECURE192:+PFS:-VERS-SSL3.0:-VERS-TLS1.0:-VERS-TLS1.1:%SERVER_PRECEDENCE"
+ocserv_server_cert: "/etc/ssl/private/local.kiabakala.org.pem"
+ocserv_server_key: "/etc/ssl/private/local.kiabakala.org.key"
+ocserv_ca_cert: "/etc/ocserv/ssl/ca-cert.pem"
+
+ocserv_default_domain: "local.kiabakala.org"
+ocserv_ipv4_network: "10.2O9.76.0"
+ocserv_ipv4_netmask: "255.255.255.0"
+
+ocserv_dns:
+  - "8.8.8.8"
+  - "8.8.4.4"
+
+ca_users:
+  - name: alice
+    password: "alicepass123"
+  - name: bob
+    password: "bobStrongPwd456"
+
+ca_dir: /etc/ocserv/ssl/ca
+ca_cert_path: /etc/ocserv/ssl/ca-cert.pem
+ca_client_dir: /etc/ocserv/ssl/clients
+ca_subject: "/C=FR/ST=Paris/L=Paris/O=MyVPN/CN=MyVPN-CA"

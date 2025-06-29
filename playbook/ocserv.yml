@@ -1,0 +1,6 @@
+---
+- name: Déploiement complet du serveur VPN
+  hosts: ocserv
+  become: true
+  roles:
+    - role: ocserv

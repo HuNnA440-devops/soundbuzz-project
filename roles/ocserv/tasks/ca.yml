@@ -1,0 +1,27 @@
+---
+- name: Create CA directory structure
+  file:
+    path: "{{ item }}"
+    state: directory
+    mode: '0700'
+  loop:
+    - "{{ ca_dir }}"
+    - "{{ ca_dir }}/private"
+    - "{{ ca_dir }}/certs"
+    - "{{ ca_dir }}/newcerts"
+
+- name: Generate CA private key if not present
+  command: openssl genrsa -out {{ ca_dir }}/private/ca-key.pem 4096
+  args:
+    creates: "{{ ca_dir }}/private/ca-key.pem"
+
+- name: Generate CA certificate if not present
+  command: >
+    openssl req -x509 -new -nodes
+    -key {{ ca_dir }}/private/ca-key.pem
+    -sha256 -days 3650
+    -out {{ ca_cert_path }}
+    -subj "{{ ca_subject }}"
+  args:
+    creates: "{{ ca_cert_path }}"
+

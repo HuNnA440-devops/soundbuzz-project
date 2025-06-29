@@ -25,9 +25,13 @@
 - name: "Appliquer les paramètres au service '{{ item.name }}'"
   ansible.builtin.command: >
     centreon -u {{ centreon_user }} -p '{{ centreon_passwd }}'
-    -o {{ item.type }}
+    -o {{ 'STPL' if (param.cmds is defined and param.cmds == 'addhost' and item.type == 'HTPL') else item.type }}
     -a {{ param.cmds | default("SETPARAM", true) }}
-    -v "{{ item.name }};{{ param.name }};{{ param.value | default('') }}"
+    -v "{{
+      param.name ~ ';' ~ param.value
+      if param.cmds is defined and param.cmds == 'addhost' and item.type == 'HTPL'
+      else item.name ~ ';' ~ param.name ~ ';' ~ (param.value | default(''))
+      }}"
   loop: "{{ item.parameters | default([]) }}"
   loop_control:
     loop_var: param
