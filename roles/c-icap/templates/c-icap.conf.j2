@@ -1,0 +1,14 @@
+ServerAdmin webmaster@localhost
+ServerName {{ c_icap_server_name }}
+PidFile /var/run/c-icap/c-icap.pid
+Timeout 300
+StartServers 10
+Port {{ c_icap_port }}
+
+ModulesDir /usr/lib/c-icap
+ServicesDir /usr/lib/c-icap
+Service clamav srv_clamav.so
+
+User c-icap
+Group c-icap
+

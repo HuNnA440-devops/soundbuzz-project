@@ -1,0 +1,6 @@
+---
+- name: redémarrer c-icap
+  systemd:
+    name: c-icap
+    state: restarted
+
