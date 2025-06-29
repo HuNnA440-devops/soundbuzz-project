@@ -1,0 +1,19 @@
+---
+- name: Installer ClamAV et ses composants
+  apt:
+    name:
+      - clamav
+      - clamav-daemon
+    state: present
+    update_cache: true
+
+- name: Mettre à jour la base de données ClamAV
+  command: freshclam
+  notify: redémarrer clamav-daemon
+
+- name: Activer et démarrer le service clamav-daemon
+  systemd:
+    name: clamav-daemon
+    enabled: true
+    state: started
+

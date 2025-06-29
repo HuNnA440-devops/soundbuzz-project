@@ -1,0 +1,6 @@
+---
+- name: redémarrer clamav-daemon
+  systemd:
+    name: clamav-daemon
+    state: restarted
+
