@@ -1,0 +1,16 @@
+fluentbit_inputs:
+  - name: squid
+    path: /var/log/squid/access.log
+  - name: ocserv
+    path: /var/log/ocserv/ocserv.log
+  - name: clamav
+    path: /var/log/clamav/freshclam.log
+
+fluentbit_outputs:
+  - name: opensearch
+    match: "*"
+
+fluentbit_opensearch_host: "10.10.10.10"
+fluentbit_opensearch_port: 9200
+fluentbit_opensearch_index: "logs"
+

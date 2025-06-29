@@ -1,0 +1,30 @@
+- name: Installer Fluent Bit
+  apt:
+    deb: https://packages.fluentbit.io/debian/bookworm/pool/main/f/fluent-bit/fluent-bit_2.2.2_amd64.deb
+  register: fluentbit_install
+
+- name: Créer le répertoire de config
+  file:
+    path: /etc/fluent-bit/
+    state: directory
+    mode: '0755'
+
+- name: Copier les parsers
+  copy:
+    src: parsers.conf
+    dest: /etc/fluent-bit/parsers.conf
+    mode: '0644'
+
+- name: Déployer la configuration Fluent Bit
+  template:
+    src: fluent-bit.conf.j2
+    dest: /etc/fluent-bit/fluent-bit.conf
+    mode: '0644'
+  notify: redémarrer fluent-bit
+
+- name: Activer et démarrer fluent-bit
+  systemd:
+    name: fluent-bit
+    enabled: true
+    state: started
+
