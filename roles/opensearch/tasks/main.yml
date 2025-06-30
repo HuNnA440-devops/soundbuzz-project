@@ -1,0 +1,61 @@
+- name: Installer dépendances Java
+  apt:
+    name: openjdk-17-jdk
+    state: present
+    update_cache: true
+
+- name: Vérifier si OpenSearch est déjà décompressé
+  stat:
+    path: /opt/opensearch-{{ opensearch_version }}
+  register: opensearch_installed
+      
+- name: Télécharger OpenSearch
+  get_url:
+    url: https://artifacts.opensearch.org/releases/bundle/opensearch/{{ opensearch_version }}/opensearch-{{ opensearch_version }}-linux-x64.tar.gz
+    dest: /tmp/opensearch.tar.gz
+  when: not opensearch_installed.stat.exists
+
+- name: Décompresser OpenSearch
+  unarchive:
+    src: /tmp/opensearch.tar.gz
+    dest: /opt/
+    remote_src: yes
+  when: not opensearch_installed.stat.exists
+
+- name: Créer lien symbolique
+  file:
+    src: /opt/opensearch-{{ opensearch_version }}
+    dest: /opt/opensearch
+    state: link
+    force: yes
+
+- name: Configurer opensearch.yml
+  template:
+    src: opensearch.yml.j2
+    dest: /opt/opensearch/config/opensearch.yml
+  notify: redémarrer opensearch
+
+- name: Créer service systemd
+  copy:
+    dest: /etc/systemd/system/opensearch.service
+    content: |
+      [Unit]
+      Description=OpenSearch
+      Wants=network-online.target
+      After=network-online.target
+
+      [Service]
+      Type=simple
+      User=root
+      ExecStart=/opt/opensearch/bin/opensearch
+      Restart=always
+      LimitNOFILE=65536
+
+      [Install]
+      WantedBy=multi-user.target
+
+- name: Activer et démarrer opensearch
+  systemd:
+    name: opensearch
+    enabled: true
+    state: started

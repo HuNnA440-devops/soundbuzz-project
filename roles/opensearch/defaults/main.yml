@@ -1,0 +1,6 @@
+opensearch_cluster_name: "os-cluster"
+opensearch_node_name: "os-node"
+opensearch_network_host: "0.0.0.0"
+opensearch_http_port: 9200
+opensearch_heap_size: "1g"
+opensearch_version: "2.12.0"

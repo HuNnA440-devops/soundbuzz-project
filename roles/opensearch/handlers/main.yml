@@ -1,0 +1,4 @@
+- name: redémarrer opensearch
+  systemd:
+    name: opensearch
+    state: restarted
