@@ -1,0 +1,4 @@
+- name: redémarrer kibana
+  systemd:
+    name: kibana
+    state: restarted

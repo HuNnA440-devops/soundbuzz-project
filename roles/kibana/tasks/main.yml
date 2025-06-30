@@ -1,0 +1,62 @@
+- name: Installer dépendances Java
+  apt:
+    name: openjdk-17-jdk
+    state: present
+    update_cache: true
+
+- name: Vérifier si Kibana est déjà décompressé
+  stat:
+    path: "/opt/opensearch-dashboards-{{ opensearch_dashboards_version }}"
+  register: opensearch_installed
+
+- name: Télécharger Kibana OSS
+  get_url:
+    url: "https://artifacts.opensearch.org/releases/bundle/opensearch-dashboards/{{ opensearch_dashboards_version }}/opensearch-dashboards-{{ opensearch_dashboards_version }}-linux-x64.tar.gz"
+    dest: /tmp/kibana.tar.gz
+  when: not opensearch_installed.stat.exists
+
+- name: Décompresser Kibana
+  unarchive:
+    src: /tmp/kibana.tar.gz
+    dest: /opt/
+    remote_src: yes
+  when: not opensearch_installed.stat.exists
+
+- name: Créer lien symbolique
+  file:
+    src: "/opt/opensearch-dashboards-{{ opensearch_dashboards_version }}"
+    dest: /opt/kibana
+    state: link
+    force: yes
+
+- name: Configurer kibana.yml
+  template:
+    src: kibana.yml.j2
+    dest: /opt/kibana/config/opensearch_dashboards.yml
+  notify: redémarrer kibana
+
+- name: Créer service systemd
+  copy:
+    dest: /etc/systemd/system/kibana.service
+    content: |
+      [Unit]
+      Description=Kibana (OpenSearch Dashboards)
+      Wants=network-online.target
+      After=network-online.target
+
+      [Service]
+      Type=simple
+      User=root
+      ExecStart=/opt/kibana/bin/opensearch-dashboards
+      Restart=always
+      LimitNOFILE=65536
+
+      [Install]
+      WantedBy=multi-user.target
+
+- name: Activer et démarrer kibana
+  systemd:
+    name: kibana
+    enabled: true
+    state: started
+
