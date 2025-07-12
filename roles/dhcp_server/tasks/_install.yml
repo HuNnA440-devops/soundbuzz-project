@@ -1,0 +1,5 @@
+- name: Installer le paquet DHCP
+  apt:
+    name: "{{ dhcp_package }}"
+    state: present
+    update_cache: yes

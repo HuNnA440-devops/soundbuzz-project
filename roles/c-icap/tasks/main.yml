@@ -1,3 +1,11 @@
+- name: Installer c-icap avec les modules nécessaires
+  apt:
+    name:
+      - c-icap
+      - libc-icap-mod-virus-scan
+    state: present
+    update_cache: yes
+
 - name: Déployer le fichier de configuration principal
   template:
     src: c-icap.conf.j2

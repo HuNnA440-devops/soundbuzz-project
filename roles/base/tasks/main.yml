@@ -1,0 +1,11 @@
+---
+- import_tasks: _install.yml
+  tags:
+    - system
+    - install
+
+- import_tasks: _config.yml
+  tags:
+    - system
+    - config
+

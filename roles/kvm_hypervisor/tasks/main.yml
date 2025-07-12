@@ -1,0 +1,32 @@
+---
+- name: Mettre à jour la liste des paquets
+  apt:
+    update_cache: yes
+    cache_valid_time: 3600
+
+- name: Installer les paquets nécessaires pour KVM
+  apt:
+    name: "{{ kvm_packages }}"
+    state: present
+
+- name: Activer et démarrer le service libvirtd
+  service:
+    name: "{{ libvirtd_service }}"
+    state: started
+    enabled: true
+  when: not ansible_check_mode
+
+- name: Vérifier le support matériel de virtualisation
+  command: egrep -c '(vmx|svm)' /proc/cpuinfo
+  register: virt_support
+  changed_when: false
+  failed_when: virt_support.stdout|int == 0
+
+- name: Ajouter l'utilisateur courant au groupe libvirt (si demandé)
+  user:
+    name: "{{ ansible_user }}"
+    groups: libvirt
+    append: yes
+  when: 
+    - add_user_to_libvirt_group
+    - not ansible_check_mode

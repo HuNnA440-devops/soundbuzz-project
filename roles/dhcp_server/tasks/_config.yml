@@ -1,0 +1,17 @@
+- name: Générer le fichier dhcpd.conf
+  template:
+    src: dhcpd.conf.j2
+    dest: "{{ dhcp_config_file }}"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart DHCP
+
+- name: Configurer l'interface DHCP dans isc-dhcp-server
+  template:
+    src: isc-dhcp-server.j2
+    dest: "{{ dhcp_default_file }}"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart DHCP

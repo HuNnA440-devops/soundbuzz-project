@@ -1,0 +1,9 @@
+---
+- name: Déploiement complet du routeur
+  hosts: all
+  become: true
+  roles:
+      - role: base
+      - role: iptables_config
+      - role: bind9 
+      - role: dhcp_server

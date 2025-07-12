@@ -1,0 +1,5 @@
+---
+- name: sshd reload
+  service:
+    name: ssh
+    state: reloaded

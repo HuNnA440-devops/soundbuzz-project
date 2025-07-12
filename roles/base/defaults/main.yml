@@ -1,0 +1,33 @@
+---
+base_package:
+  - less
+  - lsof
+  - iptables
+  - sudo
+
+base_sudo_users:
+  - name: '%admin'
+    nopasswd: true
+  - name: '%sudo'
+  - name: '%astreinte'
+    nopasswd: true
+    commands: /usr/bin/systemctl restart apache2, /usr/bin/systemctl restart haproxy,
+      /etc/init.d/apache2 start, /usr/bin/systemctl restart mysqld, /etc/init.d/mysqld
+      restart, /usr/bin/systemctl php5-fpm restart, /etc/init.d/php5-fpm restart,
+      /usr/bin/systemctl php7.2-fpm restart
+# base_sudo_users:
+#  - name: '%group1'
+#  - name: 'bar'
+#    nopasswd: true
+#  - name: '%group2'
+#    commands: '/bin/ls'
+base_sudo_defaults: []
+# base_sudo_defaults:
+#  - defaults: env_reset
+#  - name: user1
+#    defaults: requiretty
+base_sudo_sudoers_file: 00-ansible
+
+base_sysctl:
+  - name: vm.swappiness
+    value: 1

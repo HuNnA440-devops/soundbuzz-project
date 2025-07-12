@@ -1,0 +1,24 @@
+- hosts: all
+  become: true
+  vars:
+    group_create:
+      - name: sudo
+        gid: 27
+      - name: users
+        gid: 100
+      - name: trusted
+        gid: 1001  
+      - name: admin
+        gid: 9999
+
+    user_create:
+      - name: Default admin user
+        username: admin
+        uid: 9999
+        group: admin
+        ssh_key:
+          - ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAILV/wDRUQ+k3jHx15kc4b8hSY8Xhurp44OM2oHHO3a8C your_email@example.com
+        password: $6$rounds=656000$23K15.vD5Ypo9fBV$cLyundxPOZx2AnQR.3UtMUEvRK3xWy.yEpxWo50MVWlLl3h8lwfYM7tvsQohz3REBik8EDJAYBpDmMH85jsHn.
+  roles:
+    - role: user
+    - role: base

@@ -1,0 +1,22 @@
+dhcp_package: isc-dhcp-server
+dhcp_interface: enp1s0
+dhcp_config_file: /etc/dhcp/dhcpd.conf
+dhcp_default_file: /etc/default/isc-dhcp-server
+
+dhcp_global_options:
+  authoritative: true
+
+dhcp_subnet:
+  subnet: "172.16.0.0"
+  netmask: "255.255.255.0"
+  options:
+    routers: "172.16.0.254"
+    subnet_mask: "255.255.255.0"
+    domain_name_servers: "172.16.0.254"
+    domain_search: "lizy.home"
+    broadcast_address: "172.16.0.255"
+  range:
+    start: "172.16.0.1"
+    end: "172.16.0.250"
+
+dhcp_static_hosts: []

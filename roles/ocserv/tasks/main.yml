@@ -1,13 +1,11 @@
 ---
+- import_tasks: ca.yml
+  tags: 
+    - ca
 
 - import_tasks: install.yml
   tags: 
     - install
-    - config
-
-- import_tasks: ca.yml
-  tags: 
-    - ca
 
 - import_tasks: users.yml
   tags:

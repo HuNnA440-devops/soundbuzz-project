@@ -1,10 +1,11 @@
 ---
 - name: Déploiement complet du serveur VPN
-  hosts: ocserv
+  hosts: all
   become: true
   roles:
-    - role: ocserv
-    - role: iptables_config
-    - role: clamav
-    - role: c-icap
-    - role: squid
+      - role: base
+      - role: iptables_config
+      - role: clamav
+      - role: c-icap
+      - role: squid
+      - role: ocserv

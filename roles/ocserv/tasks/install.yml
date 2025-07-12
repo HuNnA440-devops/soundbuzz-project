@@ -34,14 +34,6 @@
     group: root
     mode: '0600'
 
-      #- name: Copy CA certificate
-      #  copy:
-      #    src: ca-cert.pem
-      #    dest: /etc/ocserv/ssl/ca-cert.pem
-      #    owner: root
-      #    group: root
-      #    mode: '0644'
-
 - name: Configure ocserv
   template:
     src: 'etc/ocserv/ocserv.conf.j2'
@@ -54,10 +46,3 @@
     - ocserv enable
     - ocserv reload
     - ocserv start
-
-- name: "starting ocserv server"
-  systemd:
-    name: ocserv
-    daemon_reload: yes
-    state: restarted
-    enabled: yes

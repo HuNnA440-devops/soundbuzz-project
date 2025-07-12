@@ -1,0 +1,67 @@
+---
+- name: Supprimer 'user_readenv=1' de pam_env pour sshd
+  replace:
+    path: /etc/pam.d/sshd
+    regexp: '^(\s*session\s+required\s+pam_env\.so)(.*)user_readenv=1(.*)$'
+    replace: '\1\2\3'
+
+- name: ssh configuration
+  template:
+    src: sshd_config.j2
+    dest: /etc/ssh/sshd_config
+    owner: root
+    group: root
+    mode: 0644
+    validate: /usr/sbin/sshd -T -f %s
+  notify:
+    - sshd reload
+
+- name: sudo configuration
+  template:
+    src: ansible.j2
+    dest: /etc/sudoers.d/{{base_sudo_sudoers_file}}
+    validate: visudo -cf %s
+    owner: root
+    group: root
+    mode: '0440'
+
+- name: hostname
+  hostname:
+    name: '{{inventory_hostname}}'
+
+- name: enable nfs
+  apt:
+    pkg: nfs-common
+    state: present
+  loop: '{{ base_fs | default([]) }}'
+  when: item.fstype == "nfs"
+
+- name: make filesystem
+  filesystem:
+    dev: '{{ item.dev }}'
+    fstype: '{{ item.fstype }}'
+    force: "{{ item.force | default('no') }}"
+    opts: "{{ item.mk_opts | default('') }}"
+  loop: '{{ base_fs | default([]) }}'
+  when: item.fstype in ["ext4", "ext3", "ext2", "btrfs", "vfat", "ocfs2", "ext4dev",
+    "reiserfs", "lvm", "xfs"]
+
+- name: /etc/fstab
+  mount:
+    path: '{{item.path}}'
+    src: '{{item.dev}}'
+    fstype: '{{item.fstype}}'
+    opts: "{{item.mnt_opts|default('default')}}"
+    state: "{{item.state|default('mounted')}}"
+  loop: '{{base_fs|default([])}}'
+
+- name: timezone
+  timezone:
+    name: '{{base_timezone}}'
+  when: base_timezone is defined
+
+- name: sysctl config
+  sysctl:
+    name: '{{item.name}}'
+    value: '{{item.value}}'
+  loop: '{{base_sysctl}}'

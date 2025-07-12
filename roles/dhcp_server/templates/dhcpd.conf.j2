@@ -1,0 +1,19 @@
+# DHCP Server Configuration file.
+
+{% if dhcp_global_options.authoritative %}authoritative;{% endif %}
+
+subnet {{ dhcp_subnet.subnet }} netmask {{ dhcp_subnet.netmask }} {
+  option routers {{ dhcp_subnet.options.routers }};
+  option subnet-mask {{ dhcp_subnet.options.subnet_mask }};
+  option domain-name-servers {{ dhcp_subnet.options.domain_name_servers }};
+  option domain-search "{{ dhcp_subnet.options.domain_search }}";
+  option broadcast-address {{ dhcp_subnet.options.broadcast_address }};
+  range {{ dhcp_subnet.range.start }} {{ dhcp_subnet.range.end }};
+}
+
+{% for host in dhcp_static_hosts %}
+host {{ host.name }} {
+  hardware ethernet {{ host.mac }};
+  fixed-address {{ host.ip }};
+}
+{% endfor %}

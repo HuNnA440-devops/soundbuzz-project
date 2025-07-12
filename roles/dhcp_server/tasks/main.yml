@@ -1,0 +1,7 @@
+- name: Installation du serveur DHCP
+  import_tasks: _install.yml
+  tags: [install, dhcp, dhcp_install]
+
+- name: Configuration du serveur DHCP
+  import_tasks: _config.yml
+  tags: [config, dhcp, dhcp_config]

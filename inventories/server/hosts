@@ -2,3 +2,5 @@ centreon
 routeur
 supervision
 ocserv
+OP-VM-VPN-01 ansible_host=51.68.235.110
+OP-VPN-002
