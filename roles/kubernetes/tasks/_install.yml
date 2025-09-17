@@ -1,0 +1,75 @@
+- name: Add kernel module for network
+  community.general.modprobe:
+    name: "{{ item }}"
+    state: present
+  with_items:
+    - overlay
+    - br_netfilter
+
+- name: iptables network configuration 
+  ansible.posix.sysctl:
+    name: "{{ item }}"
+    value: '1'
+    sysctl_file: /etc/sysctl.d/99-k8s.conf
+    reload: true
+  with_items: "{{ iptables_sysctl }}"
+  
+- name: Disable SWAP
+  shell: |
+    swapoff -a
+  #  when: kubernetes_installed is changed
+
+- name: Disable SWAP in fstab
+  replace:
+    path: /etc/fstab
+    regexp: '^([^#].*?\sswap\s+sw\s+.*)$'
+    replace: '# \1'
+  # when: kubernetes_installed is changed
+
+- name: install kubernetes applications
+  ansible.builtin.apt:
+    pkg: "{{ kubernetes_packages }}"
+    state: present
+    update_cache: true
+      
+- name: configure containerd
+  ansible.builtin.shell:
+    cmd: containerd config default | tee /etc/containerd/config.toml
+      
+- name: enable containerd to use systed cgroup
+  ansible.builtin.replace:
+    path: /etc/containerd/config.toml
+    #regexp: '.*(SystemdCgroup) = "false"'
+    regexp: '            (SystemdCgroup) = false'
+    replace: '            \1 = true' 
+
+- name: restart containerd
+  ansible.builtin.systemd_service:
+    name: containerd
+    state: restarted
+    enabled: true
+
+- name: Make iptables an alternative 
+  community.general.alternatives:
+    name: iptables
+    path: /usr/sbin/iptables-legacy
+
+- name: push templates to remote server
+  ansible.builtin.template:
+    src:   "{{ item.ob_template }}"
+    dest:  "{{ item.ob_file | default('/' + item.ob_template[:-3]) }}"
+    owner: "{{ item.ob_owner | default(omit) }}"
+    mode:  "{{ item.ob_mode | default(omit) }}"
+  with_items: "{{ ob_tmpl }}"
+
+- name: Ensure kubelet is started and enabled at boot.
+  ansible.builtin.systemd_service:
+    name: kubelet
+    state: started
+    enabled: true
+
+- name: Check if Kubernetes has already been initialized.
+  stat:
+    path: /etc/kubernetes/admin.conf
+  register: kubernetes_init_stat
+

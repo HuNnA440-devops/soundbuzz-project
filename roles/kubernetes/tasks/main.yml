@@ -1,0 +1,10 @@
+---
+- import_tasks: _install.yml
+  tags:
+    - install
+    - kubernetes-install
+
+- import_tasks: _config.yml
+  tags:
+    - config
+    - kubernetes-config
