@@ -1,0 +1,25 @@
+- name: "dependencies"
+  apt:
+    name: "{{ dependency }}"
+    state: present
+   
+- name: key
+  ansible.builtin.get_url:
+    url:  "{{ item.name }}"
+    dest: "{{ item.destination }}"
+    mode: '0644'
+    force: true
+  with_items: "{{ app_key }}"
+
+- name: set repository
+  apt_repository:
+    repo: "{{ item.app_url }}"
+    filename: "{{ item.app_filename | default(omit) }}"
+    state: present
+  with_items: "{{ app_repos }}"
+  register: debian_repository
+  
+- name: Update apt caches after repo is added (Debian).
+  apt: update_cache=true
+  when:
+    - debian_repository.changed

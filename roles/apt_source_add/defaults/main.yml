@@ -1,0 +1,10 @@
+#dependency:
+#  - apt-transport-https
+#  - ca-certificates
+#  - gnupg
+#app_key:
+#  - name: http://apt.releases.hashicorp.com/gpg
+#    destination: /etc/apt/trusted.gpg.d/hashicorp-keyring.asc
+#app_repos:
+#  - app_url: "deb [arch=amd64] https://apt.releases.hashicorp.com bookworm main"
+#    app_filename: hashicorp
