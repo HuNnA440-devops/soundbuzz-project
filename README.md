@@ -1,93 +1,196 @@
-# projet
+🟣 Soundbuzz – Plateforme de streaming audio haute disponibilité
 
+Ce projet met en place une plateforme de streaming audio hautement disponible, automatisée avec Ansible, déployée sur un cluster Kubernetes, et entièrement supervisée avec Prometheus, Grafana et Centreon.
 
+Il s’agit d’un projet DevOps complet intégrant :
 
-## Getting started
+Infrastructure automatisée
 
-To make it easy for you to get started with GitLab, here's a list of recommended next steps.
+Cluster Kubernetes complet
 
-Already a pro? Just edit this README.md and make it your own. Want to make it easy? [Use the template at the bottom](#editing-this-readme)!
+Load balancing et reverse proxy
 
-## Add your files
+Monitoring avancé
 
-- [ ] [Create](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#create-a-file) or [upload](https://docs.gitlab.com/ee/user/project/repository/web_editor.html#upload-a-file) files
-- [ ] [Add files using the command line](https://docs.gitlab.com/topics/git/add_files/#add-files-to-a-git-repository) or push an existing Git repository with the following command:
+Gestion du réseau
 
-```
-cd existing_repo
-git remote add origin https://gitlab.bakala.fr/infra/tools/ansible/projet.git
-git branch -M main
-git push -uf origin main
-```
+Déploiement d’un service audio (Icecast / Liquidsoap)
 
-## Integrate with your tools
+📘 Objectifs du projet
 
-- [ ] [Set up project integrations](https://gitlab.bakala.fr/infra/tools/ansible/projet/-/settings/integrations)
+Créer une infrastructure proche d’un environnement de production
 
-## Collaborate with your team
+Automatiser l’installation et la configuration complète avec Ansible
 
-- [ ] [Invite team members and collaborators](https://docs.gitlab.com/ee/user/project/members/)
-- [ ] [Create a new merge request](https://docs.gitlab.com/ee/user/project/merge_requests/creating_merge_requests.html)
-- [ ] [Automatically close issues from merge requests](https://docs.gitlab.com/ee/user/project/issues/managing_issues.html#closing-issues-automatically)
-- [ ] [Enable merge request approvals](https://docs.gitlab.com/ee/user/project/merge_requests/approvals/)
-- [ ] [Set auto-merge](https://docs.gitlab.com/user/project/merge_requests/auto_merge/)
+Déployer un cluster Kubernetes from scratch
 
-## Test and Deploy
+Intégrer une solution de streaming audio scalable
 
-Use the built-in continuous integration in GitLab.
+Mettre en place un monitoring complet
 
-- [ ] [Get started with GitLab CI/CD](https://docs.gitlab.com/ee/ci/quick_start/)
-- [ ] [Analyze your code for known vulnerabilities with Static Application Security Testing (SAST)](https://docs.gitlab.com/ee/user/application_security/sast/)
-- [ ] [Deploy to Kubernetes, Amazon EC2, or Amazon ECS using Auto Deploy](https://docs.gitlab.com/ee/topics/autodevops/requirements.html)
-- [ ] [Use pull-based deployments for improved Kubernetes management](https://docs.gitlab.com/ee/user/clusters/agent/)
-- [ ] [Set up protected environments](https://docs.gitlab.com/ee/ci/environments/protected_environments.html)
+Implémenter un reverse proxy et une gestion réseau cohérente
 
-***
+🏗️ Architecture de l’infrastructure
 
-# Editing this README
+L’infrastructure est constituée de plusieurs machines virtuelles, chacune avec un rôle bien défini.
 
-When you're ready to make this README your own, just edit this file and use the handy template below (or feel free to structure it however you want - this is just a starting point!). Thanks to [makeareadme.com](https://www.makeareadme.com/) for this template.
+My Computer
+│
+├── Router          → Passerelle réseau / NAT / accès Internet
+├── centreon        → Supervision complète avec Centreon
+├── haprooxy        → Reverse Proxy / Load Balancer
+├── master          → Kubernetes Control Plane
+├── k8s-node-1      → Kubernetes Worker Node #1
+└── k8s-node-2      → Kubernetes Worker Node #2
 
-## Suggestions for a good README
+🔍 Rôles détaillés
+Machine	Rôle principal
+Router	Routeur + NAT, point d’entrée/sortie du réseau
+Centreon	Supervision centralisée : métriques, alerting
+HAProxy	Load Balancing, reverse proxy pour les services exposés
+Master	Nœud maître du cluster Kubernetes
+k8s-node-1	Worker Node, exécution des workloads
+k8s-node-2	Worker Node, exécution des workloads
+🧱 Architecture technique
+Déploiement automatisé via Ansible :
 
-Every project is different, so consider which of these sections apply to yours. The sections used in the template are suggestions for most open source projects. Also keep in mind that while a README can be too long and detailed, too long is better than too short. If you think your README is too long, consider utilizing another form of documentation rather than cutting out information.
+Gestion des paquets
 
-## Name
-Choose a self-explaining name for your project.
+Configuration réseau
 
-## Description
-Let people know what your project can do specifically. Provide context and add a link to any reference visitors might be unfamiliar with. A list of Features or a Background subsection can also be added here. If there are alternatives to your project, this is a good place to list differentiating factors.
+Rôles spécialisés (kubernetes, base, ocserv, kvm…)
 
-## Badges
-On some READMEs, you may see small images that convey metadata, such as whether or not all the tests are passing for the project. You can use Shields to add some to your README. Many services also have instructions for adding a badge.
+Templates Jinja2
 
-## Visuals
-Depending on what you are making, it can be a good idea to include screenshots or even a video (you'll frequently see GIFs rather than actual videos). Tools like ttygif can help, but check out Asciinema for a more sophisticated method.
+Inventaires multi-machines
 
-## Installation
-Within a particular ecosystem, there may be a common way of installing things, such as using Yarn, NuGet, or Homebrew. However, consider the possibility that whoever is reading your README is a novice and would like more guidance. Listing specific steps helps remove ambiguity and gets people to using your project as quickly as possible. If it only runs in a specific context like a particular programming language version or operating system or has dependencies that have to be installed manually, also add a Requirements subsection.
+Kubernetes :
 
-## Usage
-Use examples liberally, and show the expected output if you can. It's helpful to have inline the smallest example of usage that you can demonstrate, while providing links to more sophisticated examples if they are too long to reasonably include in the README.
+Installation via kubeadm
 
-## Support
-Tell people where they can go to for help. It can be any combination of an issue tracker, a chat room, an email address, etc.
+Master + 2 workers
 
-## Roadmap
-If you have ideas for releases in the future, it is a good idea to list them in the README.
+Configuration automatique du cluster
 
-## Contributing
-State if you are open to contributions and what your requirements are for accepting them.
+Possibilité d'utiliser :
 
-For people who want to make changes to your project, it's helpful to have some documentation on how to get started. Perhaps there is a script that they should run or some environment variables that they need to set. Make these steps explicit. These instructions could also be useful to your future self.
+Deployments
 
-You can also document commands to lint the code or run tests. These steps help to ensure high code quality and reduce the likelihood that the changes inadvertently break something. Having instructions for running tests is especially helpful if it requires external setup, such as starting a Selenium server for testing in a browser.
+Services
 
-## Authors and acknowledgment
-Show your appreciation to those who have contributed to the project.
+Autoscaling
 
-## License
-For open source projects, say how it is licensed.
+Streaming Audio :
 
-## Project status
-If you have run out of energy or time for your project, put a note at the top of the README saying that development has slowed down or stopped completely. Someone may choose to fork your project or volunteer to step in as a maintainer or owner, allowing your project to keep going. You can also make an explicit request for maintainers.
+Icecast / Liquidsoap
+
+Architecture adaptée pour gérer un nombre d’auditeurs variable
+
+Possibilité de faire du relai ou du load-balancing
+
+Monitoring :
+
+Prometheus pour la collecte
+
+Grafana pour les dashboards
+
+Centreon pour la supervision globale
+
+Exporters spécifiques pour Kubernetes/VM
+
+📁 Structure du projet
+playbook/
+  base.yml              # Préparation des serveurs
+  kubernetes.yml        # Installation du cluster K8s
+  ocserv.yml            # (exemple de service supplémentaire)
+  kvm.yml               # Installation et config KVM
+  router.yml            # Config du routeur
+  user.yml              # Gestion des utilisateurs
+  soundbuzz.yml         # Streaming audio (Icecast/Liquidsoap)
+
+roles/
+  base/
+  kubernetes/
+  soundbuzz/
+  kvm/
+  ocserv/
+  router/
+  ...
+inventories/
+  server/
+    hosts               # Inventaire principal
+    host_vars/          # Variables par machine
+ansible.cfg
+
+🚀 Rejouer l’infrastructure
+1. Configurer l’inventaire
+
+Modifier inventories/server/hosts selon vos IP / VM.
+
+2. Préparer l’environnement Ansible
+ansible --version
+
+3. Lancer les playbooks
+ansible-playbook -i inventories/server/hosts playbook/base.yml
+ansible-playbook -i inventories/server/hosts playbook/kubernetes.yml
+ansible-playbook -i inventories/server/hosts playbook/soundbuzz.yml
+
+📊 Monitoring & Observabilité
+
+Prometheus : métrologie du cluster
+
+Grafana : dashboards personnalisés
+
+Centreon : supervision infrastructure & services
+
+Alerting configurable
+
+🔐 Sécurité
+
+Ansible pour la gestion des utilisateurs / sudo / clés SSH
+
+Reverse proxy HAProxy
+
+Configuration adaptée au cluster Kubernetes
+
+Services isolés et modulaires
+
+🌟 Compétences démontrées
+
+Ce projet montre la maîtrise de :
+
+Ansible (rôles, templates, inventaires, automatisation complète)
+
+Kubernetes (installation, configuration, cluster)
+
+Linux & administration système
+
+Réseau (router, HAProxy, NAT)
+
+Monitoring (Prometheus, Grafana, Centreon)
+
+Architecture cloud / on-prem
+
+Organisation Git (main / develop)
+
+Documentation professionnelle
+
+📩 Contact
+
+HuNnA440-devops
+DevOps / Infra
+📫 Ouvert aux opportunités d’emploi DevOps / SRE / Cloud
+
+🎉 Conclusion
+
+Ce projet démontre la capacité à :
+
+concevoir une architecture cohérente
+
+automatiser son déploiement
+
+surveiller et maintenir une plateforme distribuée
+
+respecter les bonnes pratiques DevOps
+
+Il constitue une excellente base pour un environnement de production ou un laboratoire d’apprentissage avancé.
