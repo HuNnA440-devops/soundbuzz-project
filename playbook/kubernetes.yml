@@ -4,3 +4,9 @@
   roles:
     - apt_source_add
     - kubernetes
+
+
+- hosts: master
+  become: true
+  roles:
+    - soundbuzz

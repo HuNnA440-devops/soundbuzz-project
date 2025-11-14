@@ -12,19 +12,20 @@ dependency:
   #- git
   #- vim
 app_key:
-  - name: https://pkgs.k8s.io/core:/stable:/v1.28/deb/Release.key
+  - name: https://pkgs.k8s.io/core:/stable:/v1.34/deb/Release.key
     destination: /etc/apt/trusted.gpg.d/kubernetes-apt-keyring.asc
   - name: https://download.docker.com/linux/debian/gpg
     destination: /etc/apt/trusted.gpg.d/containerio.asc
 app_repos:
-  - app_url: "deb https://pkgs.k8s.io/core:/stable:/v1.28/deb/ /"
+  - app_url: "deb https://pkgs.k8s.io/core:/stable:/v1.34/deb/ /"
     app_filename: kubernetes
-  - app_url: "deb [arch=amd64] https://download.docker.com/linux/debian bookworm stable"
+  - app_url: "deb [arch=amd64] https://download.docker.com/linux/debian
+bookworm stable"
     app_filename: containerio
-kubernetes_packages: 
+kubernetes_packages:
   - containerd
-  - kubelet 
-  - kubeadm 
+  - kubelet
+  - kubeadm
   - kubectl
   - open-iscsi
 ob_tmpl:
@@ -64,4 +65,4 @@ kubernetes_ignore_preflight_errors: 'all'
 # Calico config file.
 kubernetes_calico_manifest_file: https://projectcalico.docs.tigera.io/manifests/calico.yaml
 kubernetes_pod_storage: 'longhorn'
-kubernetes_longhorn_manifest_file: https://raw.githubusercontent.com/longhorn/longhorn/v1.6.2/deploy/longhorn.yaml
+kubernetes_longhorn_manifest_file: https://raw.githubusercontent.com/longhorn/longhorn/v1.6.2/deploy/longhorn.yaml  

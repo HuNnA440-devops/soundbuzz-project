@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecast-primary
+  namespace: soundbuzz
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: icecast, role: primary }
+  template:
+    metadata:
+      labels: { app: icecast, role: primary }
+    spec:
+      nodeSelector:
+        kubernetes.io/hostname: k8s-node-1   # force sur node1
+      containers:
+      - name: icecast
+        image: infiniteproject/icecast
+        ports:
+        - name: http
+          containerPort: 8000
+        env:
+        - name: ICECAST_SOURCE_PASSWORD
+          valueFrom: { secretKeyRef: { name: icecast-secrets, key: ICECAST_SOURCE_PASSWORD } }
+        - name: ICECAST_ADMIN_PASSWORD
+          valueFrom: { secretKeyRef: { name: icecast-secrets, key: ICECAST_ADMIN_PASSWORD } }
+        - name: ICECAST_RELAY_PASSWORD
+          valueFrom: { secretKeyRef: { name: icecast-secrets, key: ICECAST_RELAY_PASSWORD } }
+        - name: ICECAST_HOSTNAME
+          valueFrom: { configMapKeyRef: { name: icecast-config, key: ICECAST_HOSTNAME } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: icecast-primary
+  namespace: soundbuzz
+spec:
+  type: ClusterIP
+  selector: { app: icecast, role: primary }
+  ports:
+  - name: http
+    port: 8000
+    targetPort: http
+

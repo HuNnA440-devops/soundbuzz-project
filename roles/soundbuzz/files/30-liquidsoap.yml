@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: liquidsoap
+  namespace: soundbuzz
+spec:
+  replicas: 1
+  selector:
+    matchLabels: { app: liquidsoap }
+  template:
+    metadata:
+      labels: { app: liquidsoap }
+    spec:
+      containers:
+      - name: liquidsoap
+        image: phasecorex/liquidsoap
+        args: ["/conf/radio.liq"]
+        env:
+        - name: ICECAST_SOURCE_PASSWORD
+          valueFrom: { secretKeyRef: { name: icecast-secrets, key: ICECAST_SOURCE_PASSWORD } }
+        volumeMounts:
+        - name: conf
+          mountPath: /conf
+      volumes:
+      - name: conf
+        configMap:
+          name: liquidsoap-conf
+---
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: liquidsoap-conf
+  namespace: soundbuzz
+data:
+  radio.liq: |
+    music = single("https://file-examples.com/storage/fe0a2e/sample.mp3")
+    output.icecast(%mp3,
+      host="icecast-primary.soundbuzz.svc.cluster.local",
+      port=8000,
+      password=env("ICECAST_SOURCE_PASSWORD"),
+      mount="/stream.mp3",
+      name="My Radio",
+      music)
+

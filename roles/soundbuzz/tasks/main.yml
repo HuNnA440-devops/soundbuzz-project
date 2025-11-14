@@ -1,0 +1,32 @@
+- name: Secrets + ConfigMap
+  kubernetes.core.k8s:
+    state: present
+    resource_definition: "{{ lookup('file', role_path ~ '/files/00-secrets-config.yml') | from_yaml_all }}"
+    kubeconfig: /etc/kubernetes/admin.conf
+  delegate_to: k8s-master
+  run_once: true
+
+- name: Icecast primaire
+  kubernetes.core.k8s:
+    state: present
+    resource_definition: "{{ lookup('file', role_path ~ '/files/10-icecast-primary.yml') | from_yaml_all }}"
+    kubeconfig: /etc/kubernetes/admin.conf
+  delegate_to: k8s-master
+  run_once: true
+
+- name: Icecast relais
+  kubernetes.core.k8s:
+    state: present
+    resource_definition: "{{ lookup('file', role_path ~ '/files/20-icecast-relay.yml') | from_yaml_all }}"
+    kubeconfig: /etc/kubernetes/admin.conf
+  delegate_to: k8s-master
+  run_once: true
+
+- name: Liquidsoap
+  kubernetes.core.k8s:
+    state: present
+    resource_definition: "{{ lookup('file', role_path ~ '/files/30-liquidsoap.yml') | from_yaml_all }}"
+    kubeconfig: /etc/kubernetes/admin.conf
+  delegate_to: k8s-master
+  run_once: true
+

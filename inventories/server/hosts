@@ -1,6 +1,4 @@
-centreon
-router
-worker
-workerr
-master
-haprooxy
+[docker]
+k8s-master
+k8s-node-1
+k8s-node-2

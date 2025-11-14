@@ -1,0 +1,49 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: icecast-relay
+  namespace: soundbuzz
+spec:
+  replicas: 2
+  selector:
+    matchLabels: { app: icecast, role: relay }
+  template:
+    metadata:
+      labels: { app: icecast, role: relay }
+    spec:
+      containers:
+      - name: icecast
+        image: infiniteproject/icecast
+        ports:
+        - name: http
+          containerPort: 8000
+        env:
+        - name: ICECAST_ADMIN_PASSWORD
+          valueFrom: { secretKeyRef: { name: icecast-secrets, key: ICECAST_ADMIN_PASSWORD } }
+        - name: ICECAST_RELAY_PASSWORD
+          valueFrom: { secretKeyRef: { name: icecast-secrets, key: ICECAST_RELAY_PASSWORD } }
+        - name: ICECAST_RELAY
+          value: "true"
+        - name: ICECAST_MASTER_SERVER
+          value: "icecast-primary.soundbuzz.svc.cluster.local"
+        - name: ICECAST_MASTER_PORT
+          value: "8000"
+        - name: ICECAST_MASTER_PASSWORD
+          valueFrom: { secretKeyRef: { name: icecast-secrets, key: ICECAST_RELAY_PASSWORD } }
+        - name: ICECAST_MASTER_MOUNTPOINT
+          valueFrom: { configMapKeyRef: { name: icecast-config, key: ICECAST_MOUNT } }
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: icecast-public
+  namespace: soundbuzz
+spec:
+  type: NodePort
+  selector: { app: icecast, role: relay }
+  ports:
+  - name: http
+    port: 8000
+    targetPort: http
+    nodePort: 30080   # accès http://<IP_node1>:30080 ou http://<IP_node2>:30080
+
